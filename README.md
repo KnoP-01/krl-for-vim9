@@ -22,8 +22,9 @@
 
 ## Introduction:
 
-KRL for [Vim9][10] (9.0 or later) is a collection of Vim scripts to help
-programming [KUKA industrial robots][9].
+KRL for [Vim9][10] (Vim 8.2.4701 or later) is a collection of Vim scripts to
+help programming [KUKA industrial robots][9]. For older Vim versions use
+[krl-for-vim][15].
 
 It provides
 * syntax highlighting,
@@ -39,14 +40,14 @@ It provides
     defined templates or hopefully sane defaults.
 
 **Note:** Keep your files to edit in one folder or in a regular robot
-backup folder structure. KRL for Vim modifies 'path' accordingly.  
+backup folder structure. krl-for-vim9 modifies 'path' accordingly.  
 Since version 2.0.0 KRC1 backups are supported too.  
 **Note to Linux users:** Keep your files to edit on a FAT file system. 
 Some features need the case insensitive file system to work properly.
 
 **READ [FAQ][2]** if you want more than just syntax highlight and automatic
 indenting. It is a quick overview over the most important options and mappings
-provided by KRL for Vim9. For more details see the [help][3] file.
+provided by krl-for-vim9. For more details see the [help][3] file.
 
 
 ## Installation:
@@ -237,3 +238,4 @@ have any questions.
 [12]: https://github.com/tpope/vim-endwise
 [13]: https://github.com/KnoP-01/krl-for-vim9/blob/master/doc/krl.txt#L262
 [14]: https://github.com/junegunn/vim-plug
+[15]: https://github.com/KnoP-01/krl-for-vim/
