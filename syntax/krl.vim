@@ -371,7 +371,7 @@ syn match krlRepeat /\<until\>/
 syn match krlRepeat /\v\cstep\s+%(-|\w)/me=e-1
 highlight default link krlRepeat Repeat
 " Label
-syn keyword krlLabel goto
+syn match krlLabel /\v\c^\s*goto\s+\w+/
 syn match krlLabel /^\s*\w\+:\ze\s*\%(;.*\)\?$/
 highlight default link krlLabel Label
 " Keyword
