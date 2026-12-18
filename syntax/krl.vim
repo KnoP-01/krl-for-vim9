@@ -399,7 +399,7 @@ syn match krlMoveBlockInst /\c\v^\s*TIME_BLOCK\s+(START|PART|END)/
 syn match krlMoveBlockInst /\c\v^\s*CONST_VEL\s+(START|END)/
 syn keyword krlMoveBlockInst ptp_spline spline endspline
 highlight default link krlMoveBlockInst Statement
-syn keyword krlMoveMod ca c_ptp c_dis c_vel c_ori c_spl
+syn keyword krlMoveMod ca c_apx c_ptp c_dis c_vel c_ori c_spl
 if g:krlGroupName
   highlight default link krlMoveMod Movement
 else
