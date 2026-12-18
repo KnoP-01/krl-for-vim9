@@ -3,6 +3,8 @@ name: Tests
 on:
   push:
     paths-ignore: ['README.md', 'doc/**']
+  # No paths-ignore here: a required status check would wait forever
+  # for a skipped run and block merging doc-only pull requests.
   pull_request:
   workflow_dispatch:
 
@@ -19,6 +21,7 @@ jobs:
           - os: windows-latest
             vim: v8.2.4701
         include:
+          # replaces the excluded v8.2.4701 on Windows
           - os: windows-latest
             vim: v8.2.4710
     defaults:
