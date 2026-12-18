@@ -2,7 +2,7 @@
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 3.1.0
-" Last Change: 24. Jul 2025
+" Last Change: 29. Jun 2026
 
 " Init {{{
 if exists("g:loaded_krl")
@@ -108,11 +108,11 @@ function krl#FoldExpr(lnum, krlFoldLevel) abort
   endif
 
   if krl#IsVkrc() && a:krlFoldLevel == 1
-    let patternAnyFold  = '\v^\s*;\s*FOLD>%(\s+(S|K)?%(LIN|PTP|CIRC?)%(_REL)?)@!'
+    let patternAnyFold  = '\v^\s*;\s*FOLD>%(\s+(S|K)?%(LIN|PTP|CIRC?|HOP|SPL|SPLINE)%(_REL)?)@!'
   else
     let patternAnyFold  = '\v^\s*;\s*FOLD>'
   endif
-  let patternMoveFold   = '\v^\s*;\s*FOLD>.*<%((S|K)?%(LIN|PTP|CIRC?)%(_REL)?|Parameters)>'
+  let patternMoveFold   = '\v^\s*;\s*FOLD>.*<%((S|K)?%(LIN|PTP|CIRC?|HOP|SPL|SPLINE)%(_REL)?|Parameters)>'
   let patternEndFold    = '\v^\s*;\s*ENDFOLD>'
   let line = getline(a:lnum)
   let prevLine = " "
