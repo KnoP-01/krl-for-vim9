@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+    paths-ignore: ['README.md', 'doc/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        vim: [v8.2.4701, stable]
+        exclude:
+          # no Windows build of v8.2.4701 in vim-win32-installer
+          - os: windows-latest
+            vim: v8.2.4701
+        include:
+          - os: windows-latest
+            vim: v8.2.4710
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/action-setup-vim@v1
+        id: vim
+        with:
+          version: ${{ matrix.vim }}
+      - name: Run tests
+        working-directory: tests
+        run: '"${{ steps.vim.outputs.executable }}" --clean --not-a-term -S runtest.vim -c "qa!"'
+      - name: Show errors
+        if: failure()
+        run: cat tests/errors.txt || true
