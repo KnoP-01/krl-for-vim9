@@ -5,11 +5,15 @@
 if 1 " Only do this with the +eval feature
 
 set nocp
+" defaults.vim switched filetype detection on before the plugin was in
+" 'runtimepath', so ftdetect/krl.vim was not read. Switch detection off until
+" the plugin is added.
+filetype off
+let &runtimepath = '..,' . &runtimepath
 filetype indent on
 syn on
 set report=9999
 packadd! matchit
-let &runtimepath = '..,' . &runtimepath
 echo "&runtimepath=>" . &runtimepath . '<'
 
 au! SwapExists * call HandleSwapExists()
