@@ -37,7 +37,8 @@ function! s:Expect(ext, kind, var) abort
 endfunction
 
 function! s:SetVar(ext, var) abort
-  silent! unlet g:filetype_src g:filetype_dat
+  unlet! g:filetype_src
+  unlet! g:filetype_dat
   if a:var !=# ''
     execute 'let g:filetype_' . tolower(a:ext) . ' = a:var'
   endif
@@ -119,7 +120,8 @@ for s:ext in ['src', 'dat', 'sub', 'SRC', 'sRc']
   endfor
 endfor
 
-silent! unlet g:filetype_src g:filetype_dat
+unlet! g:filetype_src
+unlet! g:filetype_dat
 call delete(s:dir, 'rf')
 
 " vim:sw=2 sts=2 et
