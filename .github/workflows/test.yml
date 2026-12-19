@@ -15,15 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        vim: [v8.2.4701, stable]
-        exclude:
-          # no Windows build of v8.2.4701 in vim-win32-installer
-          - os: windows-latest
-            vim: v8.2.4701
-        include:
-          # replaces the excluded v8.2.4701 on Windows
-          - os: windows-latest
-            vim: v8.2.4710
+        vim: [v9.0.0000, stable]
     defaults:
       run:
         shell: bash
