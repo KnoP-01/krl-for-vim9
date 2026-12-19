@@ -1,4 +1,4 @@
-*krl.txt*	Kuka Robot Language for Vim version 8.2	Last change: 18. Dec 2026
+*krl.txt*	Kuka Robot Language for Vim version 9.0	Last change: 18. Dec 2026
 
 
 		  VIM REFERENCE MANUAL    by Patrick Meiser-Knosowski
@@ -82,7 +82,7 @@ Index: |krl-index|
 automatic indenting. It is a quick overview over the most important options 
 and mappings provided by krl-for-vim9.
 
-KRL for Vim9 (Vim 8.2.4701 or later) is a collection of Vim scripts to help
+KRL for Vim9 (Vim 9.0.0381 or later) is a collection of Vim scripts to help
 programming KUKA industrial robots. For older Vim versions use krl-for-vim.
 
 It provides
