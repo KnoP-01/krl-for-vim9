@@ -105,7 +105,7 @@ function! s:TestCmdline(ext, var) abort
   call delete(l:out)
 endfunction
 
-for s:ext in ['src', 'dat', 'sub', 'SRC', 'sRc']
+for s:ext in ['src', 'Src', 'SRC', 'dat', 'Dat', 'DAT', 'sub', 'Sub', 'SUB']
   let s:low = tolower(s:ext)
   let s:kinds = ['zero', 'blank', 'foreign']
   let s:kinds += s:low ==# 'dat' ? ['krl_dat', 'defdat'] : ['krl_src', 'def']
