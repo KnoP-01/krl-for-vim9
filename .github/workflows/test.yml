@@ -29,9 +29,6 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
-      - name: Install ncurses for building Vim
-        if: runner.os == 'Linux'
-        run: sudo apt-get install -y libncurses-dev
       - uses: rhysd/action-setup-vim@v1
         id: vim
         with:
