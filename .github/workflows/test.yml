@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        vim: [v9.0.0000, stable]
+        vim: [v9.0.0381, stable]
     defaults:
       run:
         shell: bash
