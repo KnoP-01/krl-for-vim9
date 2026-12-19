@@ -2,36 +2,41 @@
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 3.1.0
-" Last Change: 18. Apr 2022
+" Last Change: 19. Dec 2026
 " Credits:
 "
+
+if has('nvim')
+  " Neovim detects KRL files itself.
+  finish
+endif
 
 let s:keepcpo = &cpo
 set cpo&vim
 
-" patterns used with \v\c
-let s:krlHeader        = '\&\w+'
-let s:krlDefDefinition = '(global\s+)?def(fct)?\s+'
-let s:krlDatDefinition = 'defdat\s+[$]?\w+'
+" Vim's own detection (filetype.vim) handles files with content and the
+" g:filetype_src and g:filetype_dat variables. This ftdetect/krl.vim file adds
+" empty and new files, and extensions in mixed case like *.sRc on case
+" sensitive file systems. No :au! here, it would delete Vim's autocommands
+" with the same pattern. No augroup either, see :h ftdetect.
 
-" no augroup! see :h ftdetect
-au!  BufNewFile *.src\c,*.sub\c,*.dat\c
-      \  setf krl
-au!  BufRead *.src\c
-      \  if getline(nextnonblank(1)) =~ '\v\c^\s*(' . s:krlHeader . '|' . s:krlDefDefinition . ')' 
-      \|   setf krl 
-      \| elseif exists("g:filetype_src")
-      \|   exe "setf " . g:filetype_src
+au BufNewFile,BufRead *.src\c
+      \  if !exists('g:filetype_src') && nextnonblank(1) == 0
+      \|   setf krl
+      \| else
+      \|   call dist#ft#FTsrc()
       \| endif
-au!  BufRead *.sub\c
-      \  if getline(nextnonblank(1)) =~ '\v\c^\s*(' . s:krlHeader . '|' . s:krlDefDefinition . ')' 
-      \|   setf krl 
+
+au BufNewFile,BufRead *.dat\c
+      \  if !exists('g:filetype_dat') && nextnonblank(1) == 0
+      \|   setf krl
+      \| else
+      \|   call dist#ft#FTdat()
       \| endif
-au!  BufRead *.dat\c
-      \  if getline(nextnonblank(1)) =~ '\v\c^\s*(' . s:krlHeader . '|' . s:krlDatDefinition . ')' 
-      \|   setf krl 
-      \| elseif exists("g:filetype_dat")
-      \|   exe "setf " . g:filetype_dat
+
+au BufNewFile,BufRead *.sub\c
+      \  if nextnonblank(1) == 0
+      \|   setf krl
       \| endif
 
 let &cpo = s:keepcpo
