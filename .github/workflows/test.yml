@@ -15,7 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        vim: [v9.0.0381, stable]
+        vim: [v9.0.0381, stable, nightly]
+        exclude:
+          # Windows stable is the latest vim-win32-installer (nightly)
+          - os: windows-latest
+            vim: stable
     defaults:
       run:
         shell: bash
