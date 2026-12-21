@@ -35,7 +35,12 @@ let v:errors = []
 for i in glob('testdir/test_*.vim', 0, 1)
   echo i
   sleep 10m
-  execute "source " . i
+  try
+    execute "source " . i
+  catch
+    let failed_count += 1
+    call add(v:errors, i . ': ' . v:exception . ' @ ' . v:throwpoint)
+  endtry
 endfor
 
 
