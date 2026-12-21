@@ -24,8 +24,7 @@
 
 KRL for [Vim9][10] (Vim 9.0.0381 or later) is a collection of Vim scripts to
 help programming [KUKA industrial robots][9]. For older Vim versions use
-[krl-for-vim][15]. Note that the latter does not have all the latest fixes and
-features.
+[krl-for-vim][15], which is not maintained any more.
 
 It provides
 * syntax highlighting,

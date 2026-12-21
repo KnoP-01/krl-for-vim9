@@ -1,4 +1,4 @@
-*krl.txt*	Kuka Robot Language for Vim version 9.0	Last change: 18. Dec 2026
+*krl.txt*	Kuka Robot Language for Vim version 9.0	Last change: 19. Dec 2026
 
 
 		  VIM REFERENCE MANUAL    by Patrick Meiser-Knosowski
@@ -78,9 +78,7 @@ Index: |krl-index|
 ==============================================================================
                         *krl-Introduction*
 
-**READ |krl-FAQ| FIRST** if you want more than just syntax highlight and 
-automatic indenting. It is a quick overview over the most important options 
-and mappings provided by krl-for-vim9.
+To customize the plugin see |krl-FAQ|.
 
 KRL for Vim9 (Vim 9.0.0381 or later) is a collection of Vim scripts to help
 programming KUKA industrial robots. For older Vim versions use krl-for-vim.
