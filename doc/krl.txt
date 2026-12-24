@@ -1,4 +1,4 @@
-*krl.txt*	Kuka Robot Language for Vim version 9.0	Last change: 19. Dec 2026
+*krl.txt*	Kuka Robot Language for Vim version 9.0	Last change: 24. Dec 2026
 
 
 		  VIM REFERENCE MANUAL    by Patrick Meiser-Knosowski
@@ -36,10 +36,6 @@ Put this in your .vimrc:  >
     call plug#begin('~/.vim/plugged')
       Plug 'KnoP-01/krl-for-vim9'
     call plug#end()
-    syntax off                 " undo what plug#begin() did to syntax
-    filetype plugin indent off " undo what plug#begin() did to filetype
-    syntax on                  " syntax and filetype on in that order
-    filetype plugin indent on  " syntax and filetype on in that order
 
 For the first installation run: >
 
@@ -51,27 +47,18 @@ Update every once in a while with: >
 
 Manual installation:  ~
 
-Extract the most recent release and copy the folders 
-`/doc`, `/ftdetect`, `/ftplugin`, `/indent` and `/syntax` 
-into your `~/.vim/` or `%USERPROFILE%\vimfiles\` directory. 
-Overwrite krl.* files from older installation. 
+1. Remove any older version of krl-for-vim or krl-for-vim9.
+2. Extract the most recent release from
+   https://github.com/KnoP-01/krl-for-vim9/releases/latest
+   into `~/.vim/pack/krl/start/`
+   (Windows: `%USERPROFILE%\vimfiles\pack\krl\start\`).
+   Result should be: `start/krl-for-vim9-x.y.z/autoload/` etc.
+3. Put this in your .vimrc: >
 
-Put the following in your .vimrc: >
+       filetype plugin indent on
+       syntax on
 
-    syntax on                  " syntax and filetype on in that order
-    filetype plugin indent on  " syntax and filetype on in that order
-
-You may have to run >
-
-    :helptags ~/.vim/doc/
-
-or >
-
-    :helptags ~/vimfiles/doc/
-
-to use the help within Vim after installation. >
-
-    :help krl
+4. Restart Vim and run `:helptags ALL` to use `:help krl`.
 
 
 Index: |krl-index|
@@ -111,7 +98,7 @@ Short description:
 Q: How do I disable an annoying feature of krl-for-vim9?  
 A: Disable feature in your |vimrc|, see |krl-options| for details: >
 
-    let g:krlShortenQFPath    = 0 " don't shorten paths in quickfix
+    let g:knopShortenQFPath   = 0 " don't shorten paths in quickfix
     let g:krlAutoComment      = 0 " don't continue comments with o, O or Enter
     let g:krlFormatComments   = 0 " don't break comment lines automatically
     let g:krlCommentIndent    = 1 " indent comments starting in 1st column too
@@ -195,32 +182,13 @@ A: No, but you may put the following in your .vimrc or
 
     nnoremap ANYKEY :if expand('%')=~'\.dat$' <bar> e %:s?\.dat$?.src? <bar> else <bar> e %:s?\.src$?.dat? <bar> endif<CR>
 
-Q: I did set g:krlFoldLevel=1 or 2 but folds are open after loading a .src
-   file?!   
-A: Unfortunately the order matters: >
-
-    syntax on                   " before filetype plugin on
-    filetype plugin indent on   " after syntax on
-
-Q: Folds are still open although I have syntax on and filetype on in the right
-   order?!  
-A: Some plugin manager mess with those commands, so with vim-plug I had to
-   redo this after plug#end(): >
-
-    call plug#end()
-    syntax off                  " undo what plug#begin() did to syntax
-    filetype plugin indent off  " undo what plugin#begin() did to filetype
-    syntax on                   " before filetype plugin on
-    filetype plugin indent on   " after syntax on
-
 Q: Scrolling feels sluggish. What can I do?  
-A: Switch error highlighting off and/or folding to marker: >
+A: Switch error highlighting off: >
 
-    let g:krlFoldMethodSyntax = 0 " better performance, but case sensitive
-    let g:krlShowError        = 0 " better performance
+    let g:krlShowError = 0 " better performance
 
 Q: Still sluggish!  
-A: Switch syntax off or jump instead of scroll!  
+A: Switch syntax off or jump instead of scroll.  
 
 Q: Where are the nice and informative messages?  
 A: `:let g:knopVerbose=1` any time.  
@@ -280,7 +248,6 @@ Also see these options for alternative <Plug> mappings.
 
 *krl-folding-options*
 |g:krlFoldLevel|          Change which folds get closed at start
-|g:krlFoldMethodSyntax|   Fold method syntax or marker
 |g:krlConcealFoldTail|    Disable conceal of fold tail in VKRC
 
 *krl-comment-options*
@@ -293,9 +260,9 @@ Also see these options for alternative <Plug> mappings.
 
 *krl-jump-quickly-options*
 |g:krlKeyWord|            Disable inclusion of `$`, `#` and `&` in 'iskeyword'
-|g:krlShortenQFPath|      Disable shortening of paths in quickfix
-|g:krlRhsQuickfix|        Open quickfix right hand side
-|g:krlLhsQuickfix|        Open quickfix left hand side
+|g:knopShortenQFPath|     Disable shortening of paths in quickfix
+|g:knopRhsQuickfix|       Open quickfix right hand side
+|g:knopLhsQuickfix|       Open quickfix left hand side
 |g:krlPath|               Disable setting 'path'
 
 *krl-complete-options*
@@ -303,7 +270,7 @@ Also see these options for alternative <Plug> mappings.
 |g:krlCompleteCustom|     Enable custom 'complete' setting
 
 *krl-debug-options*
-|g:krlVerbose|            Enable verbose messages
+|g:knopVerbose|           Enable verbose messages
 
 
 Index: |krl-index|
@@ -328,7 +295,7 @@ g:krlGroupName:
 
 Note: This option must be set before the colorscheme.
 
-With this option reset krl-for-vim9 does |hi-link| 
+With this option reset krl-for-vim9 does |:hi-link| 
 krlBuildInFunction to |group-name| `Function`, 
 krlContinue to `Statement`,
 krlMovement to `Special` and
@@ -444,19 +411,7 @@ If omitted or set to 1 the following folds get closed on opening a file:
 
 Switch quickly between fold levels with |g:krlFoldingKeyMap|.
 
-See also |fold-commands| and |g:krlFoldMethodSyntax|.
-
-
-Index: |krl-index|
-                        *g:krlFoldMethodSyntax*
-g:krlFoldMethodSyntax:
-----------------------
-
-Use 'foldmethod' |fold-marker| instead of |fold-syntax|.  >
-   let g:krlFoldMethodSyntax = 0
-
-If omitted or set to 1 |fold-syntax| is used. |fold-marker| uses less
-performance, but is case sensitive and will catch less movement folds.
+See also |fold-commands|.
 
 
 Index: |krl-index|
@@ -628,11 +583,11 @@ If omitted or set to 1 `$sysvars`, `#enumvalues` and `&header` are treated as
 
 Index: |krl-index|
                         *g:krlShortenQFPath*
+                        *g:knopShortenQFPath*
 g:knopShortenQFPath:
 --------------------
 
-Note: g:krlShortenQFPath is synonym for `g:knopShortenQFPath`.
-Use the g:knop* variable!
+Note: `g:krlShortenQFPath` no longer works. Use `g:knopShortenQFPath`.
 
 Disable shortening of paths in quickfix-window, thus always show full paths: >
     let g:knopShortenQFPath = 0
@@ -642,12 +597,12 @@ shortened with |pathshorten()|.
 
 
 Index: |krl-index|
-                        *g:krlRhsQuickfix*   *g:krlLhsQuickfix*
+                         *g:krlRhsQuickfix*    *g:krlLhsQuickfix*
+                        *g:knopRhsQuickfix*   *g:knopLhsQuickfix*
 g:knop[RL]hsQuickfix:
 ---------------------
 
-Note: g:krl[RL]hsQuickfix is synonym for `g:knop[RL]hsQuickfix`.
-Use the g:knop* variable!
+Note: `g:krl[RL]hsQuickfix` no longer works. Use `g:knop[RL]hsQuickfix`.
 
 Where to open the |quickfix-window| the first time.
 
@@ -764,7 +719,7 @@ For this feature to work you need to start your edit below the
 .../`KRC`/-folder or have all files you need in the same directory as the
 current file. 
 
-Enable |g:krlVerbose| to see what files are actually added.
+Enable |g:knopVerbose| to see what files are actually added.
 
 
 Index: |krl-index|
@@ -790,7 +745,7 @@ Even if you put all the files you edit are in the same directory, they will
 be found. You may also add just a file name, However, in that case the file 
 will only be found if present in the same directory as the current file. 
 
-Enable |g:krlVerbose| to see what files are actually added.
+Enable |g:knopVerbose| to see what files are actually added.
 
 See also |krl-complete|.
 
@@ -801,10 +756,11 @@ Index: |krl-index|
 ==============================================================================
                         *krl-debug*  
                         *g:krlVerbose*
+                        *g:knopVerbose*
 g:knopVerbose:
 --------------
 
-Note: `g:krlVerbose` is synonym for `g:knopVerbose`. Use the g:knop* variable!
+Note: `g:krlVerbose` no longer works. Use `g:knopVerbose`.
 
 Enable verbose messages: >
     let g:knopVerbose = 1
@@ -938,7 +894,7 @@ If the type does not match the current file type (*.src, *.sub or *.dat), a
 a new file with the given name is created. In case you want a new DEFDAT in a
 *.src or vice versa.
 
-The |User| group |autocmd-event| `KrlAutoFormPost` will be triggered after the
+The |User| group |autocmd-events| `KrlAutoFormPost` will be triggered after the
 insertion is finished and may be used for further customization: >
     augroup KrlAutoForm
     au!

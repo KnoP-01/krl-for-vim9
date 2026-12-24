@@ -47,7 +47,7 @@ Some features need the case insensitive file system to work properly.
 
 **READ [FAQ][2]** if you want more than just syntax highlight and automatic
 indenting. It is a quick overview over the most important options and mappings
-provided by krl-for-vim9. For more details see the [help][3] file.
+provided by krl-for-vim9. For more details see `:help krl` in Vim.
 
 
 ## Installation:
@@ -59,10 +59,6 @@ Put this in your .vimrc:
     call plug#begin('~/.vim/plugged')
       Plug 'KnoP-01/krl-for-vim9'
     call plug#end()
-    syntax off                 " undo what plug#begin() did to syntax
-    filetype plugin indent off " undo what plug#begin() did to filetype
-    syntax on                  " syntax and filetype on in that order
-    filetype plugin indent on  " syntax and filetype on in that order
 
 For the first installation run:
 
@@ -74,35 +70,23 @@ Update every once in a while with:
 
 ### Manual installation:
 
-Extract the most recent [release][1] and copy the folders 
-`/doc`, `/ftdetect`, `/ftplugin`, `/indent` and `/syntax` 
-into your `~/.vim/` or `%USERPROFILE%\vimfiles\` directory. 
-Overwrite krl.\* files from older installation.
+1. Remove any older version of krl-for-vim or krl-for-vim9.
+2. Extract the most recent [release][1] into `~/.vim/pack/krl/start/`
+   (Windows: `%USERPROFILE%\vimfiles\pack\krl\start\`).
+   Result should be: `start/krl-for-vim9-x.y.z/autoload/` etc.
+3. Put this in your .vimrc:
 
-Put the following in your .vimrc:
+       filetype plugin indent on
+       syntax on
 
-    syntax on                  " syntax and filetype on in that order
-    filetype plugin indent on  " syntax and filetype on in that order
-
-You may have to run
-
-    :helptags ~/.vim/doc/
-
-or
-
-    :helptags ~/vimfiles/doc/
-
-to use the help within Vim after installation.
-
-    :help krl
-
+4. Restart Vim and run `:helptags ALL` to use `:help krl`.
 
 ## FAQ
 
 Q: How do I disable an annoying feature of krl-for-vim9?  
-A: Disable feature in your `vimrc`, see [krl-options][6] for details:
+A: Disable feature in your `vimrc`, see `:help krl-options` for details:
 
-    let g:krlShortenQFPath    = 0 " don't shorten paths in quickfix
+    let g:knopShortenQFPath   = 0 " don't shorten paths in quickfix
     let g:krlAutoComment      = 0 " don't continue comments with o, O or Enter
     let g:krlFormatComments   = 0 " don't break comment lines automatically
     let g:krlCommentIndent    = 1 " indent comments starting in 1st column too
@@ -115,8 +99,8 @@ A: Disable feature in your `vimrc`, see [krl-options][6] for details:
 
 Q: Which keys get mapped to what? Will that override my own mappings?  
 A: krl-for-vim9 will not override existing mappings unless the corresponding
-   option is explicitly set. To use different key bindings see :help 
-   [krl-key-mappings][13] for \<Plug\> mappings.  
+   option is explicitly set. To use different key bindings see 
+   `:help krl-key-mappings` for \<Plug\> mappings.  
    Otherwise krl-for-vim9 create the following mappings:
 
     <F2> Open all folds
@@ -186,32 +170,13 @@ A: No, but you may put the following in your .vimrc or
 
     nnoremap ANYKEY :if expand('%')=~'\.dat$' <bar> e %:s?\.dat$?.src? <bar> else <bar> e %:s?\.src$?.dat? <bar> endif<CR>
 
-Q: I did set g:krlFoldLevel=1 or 2 but folds are open after loading a .src
-   file?!   
-A: Unfortunately the order matters:
-
-    syntax on                   " before filetype plugin on
-    filetype plugin indent on   " after syntax on
-
-Q: Folds are still open although I have syntax on and filetype on in the right
-   order?!  
-A: Some plugin manager mess with those commands, so with vim-plug I had to
-   redo this after plug#end():
-
-    call plug#end()
-    syntax off                  " undo what plug#begin() did to syntax
-    filetype plugin indent off  " undo what plugin#begin() did to filetype
-    syntax on                   " before filetype plugin on
-    filetype plugin indent on   " after syntax on
-
 Q: Scrolling feels sluggish. What can I do?  
-A: Switch error highlighting off and/or folding to marker:
+A: Switch error highlighting off:
 
-    let g:krlFoldMethodSyntax = 0 " better performance, but case sensitive
-    let g:krlShowError        = 0 " better performance
+    let g:krlShowError = 0 " better performance
 
 Q: Still sluggish!  
-A: Switch syntax off or jump instead of scroll!  
+A: Switch syntax off or jump instead of scroll.  
 
 Q: Where are the nice and informative messages?  
 A: `:let g:knopVerbose=1` any time.  
@@ -226,16 +191,13 @@ have any questions.
 
 [1]: https://github.com/KnoP-01/krl-for-vim9/releases/latest
 [2]: https://github.com/KnoP-01/krl-for-vim9#FAQ
-[3]: https://github.com/KnoP-01/krl-for-vim9/blob/master/doc/krl.txt#L212
 [4]: https://www.vim.org/scripts/script.php?script_id=5344
 [5]: https://github.com/KnoP-01/krl-for-vim9/issues
-[6]: https://github.com/KnoP-01/krl-for-vim9/blob/master/doc/krl.txt#L274
 [7]: https://github.com/tpope/vim-commentary
 [8]: https://www.vim.org/scripts/script.php?script_id=39
 [9]: https://www.kuka.com/en-de/products/robot-systems/industrial-robots
 [10]: https://www.vim.org/
 [11]: https://github.com/andymass/vim-matchup
 [12]: https://github.com/tpope/vim-endwise
-[13]: https://github.com/KnoP-01/krl-for-vim9/blob/master/doc/krl.txt#L262
 [14]: https://github.com/junegunn/vim-plug
 [15]: https://github.com/KnoP-01/krl-for-vim/
