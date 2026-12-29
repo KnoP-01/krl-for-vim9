@@ -2,7 +2,7 @@
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 3.1.0
-" Last Change: 21. Dec 2026
+" Last Change: 29. Dec 2026
 "
 " ToDo's {{{
 " }}} ToDo's
@@ -21,7 +21,7 @@ set cpo&vim
 
 setlocal commentstring=;%s
 setlocal comments=:;
-
+setlocal formatoptions-=t " unconditionally: never wrap code
 if has("fname_case")
   setlocal suffixes+=.dat,.Dat,.DAT
   setlocal suffixesadd+=.src,.Src,.SRC,.sub,.Sub,.SUB,.dat,.Dat,.DAT
@@ -29,7 +29,7 @@ else
   setlocal suffixes+=.dat
   setlocal suffixesadd+=.src,.sub,.dat
 endif
-let b:undo_ftplugin = "setlocal commentstring< comments< suffixes< suffixesadd<"
+let b:undo_ftplugin = "setlocal commentstring< comments< formatoptions< suffixes< suffixesadd<"
 
 " make header items, enums and sysvars a word including the characters #,$ and & 
 if get(g:,'krlKeyWord',1)
@@ -41,7 +41,6 @@ endif
 if get(g:,'krlAutoComment',1)
   setlocal formatoptions+=r
   setlocal formatoptions+=o
-  let b:undo_ftplugin .= " formatoptions<"
 endif
 
 " format comments
@@ -51,13 +50,8 @@ if get(g:,'krlFormatComments',1)
     setlocal textwidth=54
     let b:undo_ftplugin .= " textwidth<"
   endif
-  setlocal formatoptions-=t
   setlocal formatoptions+=l
   setlocal formatoptions+=j
-  if stridx(b:undo_ftplugin, " formatoptions<")==(-1)
-    " formatoptions may have already been added earlier
-    let b:undo_ftplugin .= " formatoptions<"
-  endif
 endif " format comments
 
 " concealing

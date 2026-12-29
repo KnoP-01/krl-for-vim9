@@ -72,8 +72,8 @@ function Test_format_comments_off() abort
   call assert_equal( '; A comment that gets longer than 54 characters must not be wrapped', getline('.'), 'Comment must not get wrapped.' )
 
   setlocal textwidth=76
-  normal jA And now we make the line even longer. This time it should wrap!
-  call assert_equal( 'longer. This time it should wrap!', getline('.'), 'Line should get wrapped at column 76 because of default value of formatoptions+=t.' )
+  normal jA And now we make the line even longer. It should not wrap!
+  call assert_equal( 'this is a very long line, about 45 character. And now we make the line even longer. It should not wrap!', getline('.'), 'Code must not get wrapped.' )
 endfunction
 
 

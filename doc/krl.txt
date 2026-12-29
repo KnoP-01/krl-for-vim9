@@ -1,4 +1,4 @@
-*krl.txt*	Kuka Robot Language for Vim version 9.0	Last change: 24. Dec 2026
+*krl.txt*	Kuka Robot Language for Vim version 9.0	Last change: 29. Dec 2026
 
 
 		  VIM REFERENCE MANUAL    by Patrick Meiser-Knosowski
@@ -854,7 +854,7 @@ Index: |krl-index|
 g:krlAutoComment:
 -----------------
 
-Disable 'formatoptions' += ro. See |fo-table|: >
+Disable 'formatoptions'+=ro. See |fo-table|: >
     let g:krlAutoComment = 0
 
 If omitted or set to 1 the comment char `;` is automatically added after
@@ -866,7 +866,7 @@ Index: |krl-index|
 g:krlFormatComments:
 --------------------
 
-Disable 'formatoptions' -= t and += lj. See |fo-table|. >
+Disable 'formatoptions'+=lj. See |fo-table|. >
     let g:krlFormatComments = 0
 
 If omitted or set to 1 comments get wrapped at 'textwidth'. If 'textwidth' is
