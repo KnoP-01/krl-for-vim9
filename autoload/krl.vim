@@ -2,7 +2,7 @@
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 3.1.0
-" Last Change: 29. Jun 2026
+" Last Change: 30. Dec 2026
 
 " Init {{{
 if exists("g:loaded_krl")
@@ -96,9 +96,11 @@ function s:Return_S1_OnMoveEndFold(lnum, patternAnyFold, patternMoveFold, patter
 
   endfor
 
-  " return = for any other fold
-  let dontReturnLiteral = v:false
-  return s:FoldLevel("=", a:lnum, dontReturnLiteral)
+  " Return "=" for any other fold. 
+  " Don't optimize this to a numeric value: If a motion fold ends in the
+  " previous line, foldlevel() is one too high and the performance hit is
+  " negligible
+  return "="
 endfunction
 
 function krl#FoldExpr(lnum, krlFoldLevel) abort
