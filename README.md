@@ -104,7 +104,7 @@ A: krl-for-vim9 will not override existing mappings unless the corresponding
    Otherwise krl-for-vim9 create the following mappings:
 
     <F2> Open all folds
-    <F3> Open none movement folds
+    <F3> Open non-movement folds
     <F4> Close all folds
             Override existing mapping with
         let g:krlFoldingKeyMap = 1
