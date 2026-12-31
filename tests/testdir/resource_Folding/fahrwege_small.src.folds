@@ -1,0 +1,40 @@
+1 0 24-26 ;FOLD Parameters ;%{h}
+1 0 42-48 ;FOLD PTP HOME1 Vel=12 % PHome1;%{PE}%R8.3.21,%MKU
+1 0 73-79 ;FOLD SPTP Place_R1_L1_S1_VP1 CONT Vel=12 % PPlace
+1 0 83-89 ;FOLD PTP Place_R1_L1_S1_Check Vel=12 % PPlace_R1_
+1 0 99-105 ;Fold SLIN Place_R1_L1_S1_VP7 CONT Vel=0.5 m/s LPl
+1 0 107-113 ;FOLD LIN Place_R1_L1_S1_VP8 CONT Vel=0.5 m/s LPla
+1 0 115-121 ; fold SLIN_REL Place_R1_L1_S1_VP9 CONT Vel=0.5 m/
+1 0 133-139 ;FOLD LIN Place_R1_L1_S1_AP Vel=0.2 m/s LPlace_R1_
+1 0 154-164 ;FOLD LIN Place_R1_L1_S1_NP1 Vel=0.2 m/s LPlace_R1
+1 0 172-178 ;FOLD LIN Place_R1_L1_S1_NP2 CONT Vel=0.5 m/s LPla
+1 0 180-186 ;FOLD LIN Place_R1_L1_S1_NP3 Vel=0.5 m/s LPlace_R1
+1 0 189-195 ;FOLD PTP HOME1 Vel=100 % PHome1;%{PE}%R8.3.21,%MK
+1 0 204-206 ;FOLD Parameters ;%{h}
+1 1 155-157 ;FOLD Parameters ;%{h}
+2 0 6-16 ;FOLD INI;%{PE}
+2 0 21-39 ;FOLD Preconditions - Vorraussetzungen
+2 0 42-48 ;FOLD PTP HOME1 Vel=12 % PHome1;%{PE}%R8.3.21,%MKU
+2 0 50-63 ;FOLD Area clearence handshake.
+2 0 65-69 ;FOLD Check for Teachmode
+2 0 73-79 ;FOLD SPTP Place_R1_L1_S1_VP1 CONT Vel=12 % PPlace
+2 0 83-89 ;FOLD PTP Place_R1_L1_S1_Check Vel=12 % PPlace_R1_
+2 0 91-96 ; fold Pruefe Platz frei
+2 0 99-105 ;Fold SLIN Place_R1_L1_S1_VP7 CONT Vel=0.5 m/s LPl
+2 0 107-113 ;FOLD LIN Place_R1_L1_S1_VP8 CONT Vel=0.5 m/s LPla
+2 0 115-121 ; fold SLIN_REL Place_R1_L1_S1_VP9 CONT Vel=0.5 m/
+2 0 123-130 ;Fold Test the way back home - part 1
+2 0 133-139 ;FOLD LIN Place_R1_L1_S1_AP Vel=0.2 m/s LPlace_R1_
+2 0 141-148 ;FOLD Test the way back home - part 2
+2 0 154-164 ;FOLD LIN Place_R1_L1_S1_NP1 Vel=0.2 m/s LPlace_R1
+2 0 172-178 ;FOLD LIN Place_R1_L1_S1_NP2 CONT Vel=0.5 m/s LPla
+2 0 180-186 ;FOLD LIN Place_R1_L1_S1_NP3 Vel=0.5 m/s LPlace_R1
+2 0 189-195 ;FOLD PTP HOME1 Vel=100 % PHome1;%{PE}%R8.3.21,%MK
+2 0 197-209 ;FOLD Final tasks.
+2 1 7-11 ;FOLD BASISTECH INI
+2 1 12-15 ;FOLD USER INI
+2 1 23-28 ;FOLD COLLDETECT SetLimits Axis1: 150 % Axis2: 200
+2 1 155-157 ;FOLD Parameters ;%{h}
+2 1 203-208 ;FOLD COLLDETECT Off ;%{PE}
+2 2 24-26 ;FOLD Parameters ;%{h}
+2 2 204-206 ;FOLD Parameters ;%{h}

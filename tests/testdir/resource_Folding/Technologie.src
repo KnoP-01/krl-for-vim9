@@ -1,0 +1,562 @@
+&ACCESS RVO
+&COMMENT Folds of technology packages
+DEF Technologie()
+
+; FOLD von Hand erstellt
+if false then ;quatschcode
+  bas(#initmov,0)
+endif
+
+;fold schachtelfold 1
+if false then ;quatschcode
+  bas(#initmov,0)
+endif
+
+;fold schachtelfold 2
+if false then ;quatschcode
+  bas(#initmov,0)
+endif
+
+;fold schachtelfold 3
+if false then ;quatschcode
+  bas(#initmov,0)
+endif
+;endfold 3
+
+;endfold 2
+
+;endfold 1
+
+
+; ENDFOLD {mit komischem Kommentar}
+
+; ArcTech
+;FOLD ARCON WDAT1 Job={WDAT1.Strike.Channel1*1#%g} Nr. Job={WDAT1.Weld.Channel1*1#%g} Nr. Wave={WDAT1.Weave.Pattern} PTP PA1 Vel=100 % PA1 Tool[1]:Torch Base[1]:Fixture ColDetect[1] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconptp; Kuka.IsGlobalPoint=False; Kuka.PointName=PA1; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PA1; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=1; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT1; ArcTech.Basic=3.3.3.366; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPA1
+FDAT_ACT = FPA1
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS (1)
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, WDAT1) DO ArcMainNG(#PreDefinition, WDAT1, WPA1) PRIO = -1
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#GasPreflow, WDAT1) DO ArcMainNG(#GasPreflow, WDAT1, WPA1) PRIO = -1
+ArcMainNG(#ArcOnBeforeMoveStd, WDAT1, WPA1)
+PTP XPA1
+ArcMainNG(#ArcOnAfterMoveStd, WDAT1, WPA1)
+;ENDFOLD
+;FOLD ARCSWI WDAT4 Job={WDAT4.Weld.Channel1*1#%g} Nr. Wave={WDAT4.Weave.Pattern} LIN PA4 LPA3 Tool[1]:Torch Base[1]:Fixture ColDetect[1] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcswilin; Kuka.IsGlobalPoint=False; Kuka.PointName=PA4; Kuka.BlendingEnabled=True; Kuka.MoveDataName=LPA3; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=1; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT4; ArcTech.Basic=3.3.3.366; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LLPA3
+LDAT_ACT.APO_DIST = wArcApoDistance
+FDAT_ACT = FPA4
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (1)
+TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO ArcMainNG(#ArcSwiMoveStd, WDAT4, WPA4) PRIO = -1
+ArcMainNG(#ArcSwiBeforeMoveStd, WDAT4, WPA4)
+LIN XPA4 C_Dis C_Dis
+ArcMainNG(#ArcSwiAfterMoveStd, WDAT4, WPA4)
+;ENDFOLD
+;FOLD ARCSWI WDAT6 Job={WDAT6.Weld.Channel1*1#%g} Nr. Wave={WDAT6.Weave.Pattern} CIRC PA6 PA7 LPA5 Tool[1]:Torch Base[1]:Fixture ColDetect[1] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcswicirc; Kuka.IsGlobalPoint=False; Kuka.PointName=PA7; Kuka.HelpPointName=PA6; Kuka.BlendingEnabled=True; Kuka.MoveDataName=LPA5; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=1; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT6; ArcTech.Basic=3.3.3.366; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LLPA5
+LDAT_ACT.APO_DIST = wArcApoDistance
+FDAT_ACT = FPA7
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (1)
+TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO ArcMainNG(#ArcSwiMoveStd, WDAT6, WPA7, WPA6) PRIO = -1
+ArcMainNG(#ArcSwiBeforeMoveStd, WDAT6, WPA7, WPA6)
+CIRC XPA6, XPA7 C_Dis C_Dis
+ArcMainNG(#ArcSwiAfterMoveStd, WDAT6, WPA7, WPA6)
+;ENDFOLD
+;FOLD ARCOFF WDAT5 LIN PA5 LPA4 Tool[1]:Torch Base[1]:Fixture ColDetect[1] ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcofflin; Kuka.IsGlobalPoint=False; Kuka.PointName=PA5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=LPA4; Kuka.VelocityPath=2; Kuka.CurrentCDSetIndex=1; Kuka.MovementParameterFieldEnabled=True; ArcTech.WdatVarName=WDAT5; ArcTech.Basic=3.3.3.366; ArcTech.Advanced=3.3.1.22
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LLPA4
+FDAT_ACT = FPA5
+BAS(#CP_PARAMS, gArcBasVelDefinition)
+SET_CD_PARAMS (1)
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, WDAT5) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffStd, WDAT5, WPA5) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, WDAT5) DELAY = 0 DO ArcMainNG(#ArcOffMoveStd, WDAT5, WPA5) PRIO = -1
+ArcMainNG(#ArcOffBeforeMoveStd, WDAT5, WPA5)
+LIN XPA5
+ArcMainNG(#ArcOffAfterMoveStd, WDAT5, WPA5)
+;ENDFOLD
+
+; ArcTech with spline motions
+;FOLD ARCON RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr. {RF_1.Weld.Velocity*6000#%g} cm/min Wave={RF_1.Weave.Pattern} SPTP P04 Vel=100 % PDAT11 Tool[1]:Torch Base[11]:Fixture ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arconstandardsptp; Kuka.IsGlobalPoint=False; Kuka.PointName=P04; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT11; Kuka.VelocityPtp=100; Kuka.VelocityFieldEnabled=True; Kuka.ColDetectFieldEnabled=True; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=SPTP; ArcTech.WdatVarName=RF_1; ArcTech.Basic=3.4.4.1280; ArcTech.Advanced=3.4.2.1036
+;ENDFOLD
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#PreDefinition, RF_1) DO ArcMainNG(#PreDefinition, RF_1, WP04) PRIO = -1
+TRIGGER WHEN DISTANCE = 1 DELAY = ArcGetDelay(#GasPreflow, RF_1) DO ArcMainNG(#GasPreflow, RF_1, WP04) PRIO = -1
+ArcMainNG(#ArcOnBeforeSplSingle, RF_1, WP04)
+SPTP XP04 WITH $VEL_AXIS[1] = SVEL_JOINT(100.0), $TOOL = STOOL2(FP04), $BASE = SBASE(FP04.BASE_NO), $IPO_MODE = SIPO_MODE(FP04.IPO_FRAME), $LOAD = SLOAD(FP04.TOOL_NO), $ACC_AXIS[1] = SACC_JOINT(PPDAT11), $APO = SAPO_PTP(PPDAT11), $GEAR_JERK[1] = SGEAR_JERK(PPDAT11), $COLLMON_TOL_PRO[1] = USE_CM_PRO_VALUES(0)
+ArcMainNG(#ArcOnAfterSplSingle, RF_1, WP04)
+;ENDFOLD
+;FOLD ARCSWI RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr. Wave={RF_1.Weave.Pattern} SLIN P05 CPDAT02 Tool[1]:Torch Base[11]:Fixture ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcswistandardslin; Kuka.IsGlobalPoint=False; Kuka.PointName=P05; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDAT02; Kuka.VelocityPath=1; Kuka.VelocityFieldEnabled=True; Kuka.ColDetectFieldEnabled=True; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=SLIN; ArcTech.WdatVarName=RF_1; ArcTech.Basic=3.4.4.1280; ArcTech.Advanced=3.4.2.1036
+;ENDFOLD
+TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO ArcMainNG(#ArcSwiSplSingle, RF_1, WP05) PRIO = -1
+ArcMainNG(#ArcSwiBeforeSplSingle, RF_1, WP05)
+SLIN XP05 WITH $VEL = SVEL_CP(gArcBasVelDefinition, , LCPDAT02), $TOOL = STOOL2(FP05), $BASE = SBASE(FP05.BASE_NO), $IPO_MODE = SIPO_MODE(FP05.IPO_FRAME), $LOAD = SLOAD(FP05.TOOL_NO), $ACC = SACC_CP(LCPDAT02), $ORI_TYPE = SORI_TYP(LCPDAT02), $APO = SAPO(LCPDAT02), $JERK = SJERK(LCPDAT02), $COLLMON_TOL_PRO[1] = USE_CM_PRO_VALUES(0) C_Spl
+ArcMainNG(#ArcSwiAfterSplSingle, RF_1, WP05)
+;ENDFOLD
+;FOLD ARCSWI RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr. Wave={RF_1.Weave.Pattern} SCIRC P09 P10 CPDAT06 Tool[1]:Torch Base[11]:Fixture ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcswistandardscirc; Kuka.IsGlobalPoint=False; Kuka.PointName=P10; Kuka.HelpPointName=P09; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDAT06; Kuka.VelocityPath=1; Kuka.VelocityFieldEnabled=True; Kuka.ColDetectFieldEnabled=True; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=SCIRC; ArcTech.WdatVarName=RF_1; ArcTech.Basic=3.4.4.1280; ArcTech.Advanced=3.4.2.1036
+;ENDFOLD
+TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO ArcMainNG(#ArcSwiSplSingle, RF_1, WP10, WP09) PRIO = -1
+ArcMainNG(#ArcSwiBeforeSplSingle, RF_1, WP10, WP09)
+SCIRC XP09, XP10 WITH $VEL = SVEL_CP(gArcBasVelDefinition, , LCPDAT06), $TOOL = STOOL2(FP10), $BASE = SBASE(FP10.BASE_NO), $IPO_MODE = SIPO_MODE(FP10.IPO_FRAME), $LOAD = SLOAD(FP10.TOOL_NO), $ACC = SACC_CP(LCPDAT06), $ORI_TYPE = SORI_TYP(LCPDAT06), $CIRC_TYPE = SCIRC_TYP(LCPDAT06), $APO = SAPO(LCPDAT06), $CIRC_MODE = SCIRC_M(LCPDAT06), $JERK = SJERK(LCPDAT06), $COLLMON_TOL_PRO[1] = USE_CM_PRO_VALUES(0) C_Spl
+ArcMainNG(#ArcSwiAfterSplSingle, RF_1, WP10, WP09)
+;ENDFOLD
+;FOLD ARCOFF RF_1 SLIN P14 CPDAT09 Tool[1]:Torch Base[11]:Fixture ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=kukaroboter.arctech.arcoffstandardslin; Kuka.IsGlobalPoint=False; Kuka.PointName=P14; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT09; Kuka.VelocityPath=1; Kuka.VelocityFieldEnabled=True; Kuka.ColDetectFieldEnabled=True; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=SLIN; ArcTech.WdatVarName=RF_1; ArcTech.Basic=3.4.4.1280; ArcTech.Advanced=3.4.2.1036
+;ENDFOLD
+TRIGGER WHEN PATH = ArcGetPath(#ArcOffBefore, RF_1) DELAY = 0 DO ArcMainNG(#ArcOffBeforeOffSplSingle, RF_1, WP14) PRIO = -1
+TRIGGER WHEN PATH = ArcGetPath(#OnTheFlyArcOff, RF_1) DELAY = 0 DO ArcMainNG(#ArcOffSplSingle, RF_1, WP14) PRIO = -1
+ArcMainNG(#ArcOffBeforeSplSingle, RF_1, WP14)
+SLIN XP14 WITH $VEL = SVEL_CP(gArcBasVelDefinition, , LCPDAT09), $TOOL = STOOL2(FP14), $BASE = SBASE(FP14.BASE_NO), $IPO_MODE = SIPO_MODE(FP14.IPO_FRAME), $LOAD = SLOAD(FP14.TOOL_NO), $ACC = SACC_CP(LCPDAT09), $ORI_TYPE = SORI_TYP(LCPDAT09), $APO = SAPO(LCPDAT09), $JERK = SJERK(LCPDAT09), $COLLMON_TOL_PRO[1] = USE_CM_PRO_VALUES(0)
+ArcMainNG(#ArcOffAfterSplSingle, RF_1, WP14)
+;ENDFOLD
+
+; ArcTech A20 (KRC2)
+;FOLD LIN PB10 Vel= 2 m/s LPB10 ARC_ON  Pgno= 355 S4 Seam1 Tool[1]:Torch Base[0];%{PE}%R 5.2.5,%MKUKATPA20,%CARC_ON,%VLIN,%P 1:LIN, 2:PB10, 3:, 5:2, 7:LPB10, 10:355, 11:S4, 12:Seam1
+$BWDSTART = FALSE
+LDAT_ACT=LLPB10
+BAS(#CP_DAT)
+FDAT_ACT=FPB10
+BAS(#FRAMES)
+BAS(#VEL_CP,2)
+LIN XPB10
+A20(ARC_ON,AS4,MDEFAULT,355)
+;ENDFOLD
+;FOLD CIRC PB40 PB50  LPB50 ARC  Pgno= 355 W8 Tool[1]:Torch Base[0];%{PE}%R 5.2.5,%MKUKATPA20,%CARC_SWI,%VCIRC,%P 1:CIRC, 2:PB40, 3:PB50, 4:, 6:2, 8:LPB50, 11:355, 12:W8
+$BWDSTART = FALSE
+LDAT_ACT=LLPB50
+BAS(#CP_DAT)
+FDAT_ACT=FPB50
+BAS(#FRAMES)
+A20(ARC_SWIP,ADEFAULT,MW8,355)
+CIRC XPB40 ,XPB50
+;ENDFOLD
+;FOLD LIN PB60 LPB60 ARC_OFF  Pgno= 355 E9 Seam1 Tool[1]:Torch Base[0];%{PE}%R 5.2.5,%MKUKATPA20,%CARC_OFF,%VLIN,%P 1:LIN, 2:PB60, 3:, 5:2, 7:LPB60, 10:355, 11:E9, 12:Seam1
+$BWDSTART = FALSE
+LDAT_ACT=LLPB60
+BAS(#CP_DAT)
+FDAT_ACT=FPB60
+BAS(#FRAMES)
+A20 (ARC_OFF_V,ADEFAULT,ME9,355)
+LIN XPB60
+A20(ARC_OFF)
+;ENDFOLD
+
+; GlueTech, seal
+;FOLD Initialize And Start System 1 With BeadData 1 Set Program Number 1 Param Number 1;%{PE}%R 2.2.5,%MKUKATPGLUE,%CGLUE,%VInitSystem,%P 2:1, 4:1, 6:1, 8:1
+GlueActData.SystemNo = 1
+GlueActData.ScheduleNo = 1
+SetProgNo (1,1)
+InitSystem ( )
+;ENDFOLD
+;FOLD LIN PC1 CONT Vel= 0.2 m/s CPDAT10 GlueOn  Distance= 0 mm Gun= 1 Check PrePressure= Yes Tool[3]:Gripper Base[7]:GlueGun extTCP;%{PE}%R 2.3.12,%MKUKATPGLUE,%CSEALON,%VLIN,%P 1:LIN, 2:PC1, 3:C_DIS, 5:0.2, 7:CPDAT10, 10:0, 13:1, 15:#YES, 17:0
+$BWDSTART = FALSE
+LDAT_ACT=LCPDAT10
+FDAT_ACT=FPC1
+BAS(#CP_PARAMS,0.2)
+GlueActData.TriggerDistance = 0
+GlueActData.Disp_Gun = 1
+GlueActData.CheckPrePress = #YES
+Begin ( )
+LIN XPC1 C_DIS
+;ENDFOLD
+;FOLD LIN PC259 CONT Vel= 0.2 m/s CPDAT129 Glue  BeadData= 1 Distance= 0 mm  Set Param Number= 11 Tool[3]:Gripper Base[7]:GlueGun extTCP;%{PE}%R 2.3.12,%MKUKATPGLUE,%CSEALMOVE,%VLIN,%P 1:LIN, 2:PC259, 3:C_DIS, 5:0.2, 7:CPDAT129, 10:1, 12:0, 15:11
+$BWDSTART = FALSE
+LDAT_ACT=LCPDAT129
+FDAT_ACT=FPC259
+BAS(#CP_PARAMS,0.2)
+GlueActData.ScheduleNo = 1
+GlueActData.TriggerDistance = 0
+SwitchBeadData ( )
+GlueActData.ParamNo = 11
+SwitchParamNo ( )
+LIN XPC259 C_DIS
+;ENDFOLD
+;FOLD LIN PC267 CONT Vel= 0.2 m/s CPDAT135 GlueOff  Distance= -10 mm End Measurement= Yes  Change Doser= No Tool[3]:Gripper Base[7]:GlueGun extTCP;%{PE}%R 2.3.12,%MKUKATPGLUE,%CSEALOFF,%VLIN,%P 1:LIN, 2:PC267, 3:C_DIS, 5:0.2, 7:CPDAT135, 10:-10, 13:#YES, 15:#NO
+$BWDSTART = FALSE
+LDAT_ACT=LCPDAT135
+FDAT_ACT=FPC267
+BAS(#CP_PARAMS,0.2)
+GlueActData.TriggerDistance = -10
+GlueActData.Answer = #YES
+GlueActData.ChangeDoser = #NO
+Finish ( )
+LIN XPC267 C_DIS
+;ENDFOLD
+
+; GlueTech, glue
+;FOLD Gluing with technology commands inside a user fold
+;FOLD Initialize And Start System 1 Fill Doser=No Set Program No=1 Param No=1 BeadData=1;%{PE}%R 4.2.4,%MKUKATPGLUE,%CGLUEINIT,%VInitSystem,%P 2:1, 4:#NO, 6:1, 8:1, 10:1
+SetProgNo (1, 1, 1)
+InitSystem (#NO, 1)
+
+;ENDFOLD
+;FOLD Set Program No=1 Param No=1 BeadData=1;%{PE}%R 4.2.4,%MKUKATPGLUE,%CSETPROGNO,%VSetProgNo,%P 2:1, 4:1, 6:1
+SetBeadData (1)
+TRIGGER WHEN DISTANCE=1 DELAY=0.0 DO SetProgNo (0,1,1) PRIO=-1
+
+;ENDFOLD
+;FOLD LIN P21 CONT Vel=0.5 m/s CPDAT8 GlueOn Distance=0 mm Gun=1 Check PrePressure=Yes Tool[1]:Gripper Base[16] extTCP;%{PE}%R 4.2.4,%MKUKATPGLUE,%CGLUEON,%VLIN,%P 1:LIN, 2:P21, 3:C_DIS C_DIS, 5:0.5, 7:CPDAT8, 10:0, 13:1, 15:#YES
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT8
+FDAT_ACT=FP21
+BAS(#CP_PARAMS,0.5)
+GlueActData.TriggerDistance = 0
+GlueActData.Disp_Gun = 1
+GlueActData.Answer = #YES
+Begin ( )
+LIN XP21 C_DIS C_DIS
+
+;ENDFOLD
+;FOLD LIN P22 CONT Vel=0.5 m/s CPDAT9 GlueOff Distance=0 mm End Measurement=No Change Doser=No Tool[1]:Gripper Base[16] extTCP;%{PE}%R 4.2.4,%MKUKATPGLUE,%CGLUEOFF,%VLIN,%P 1:LIN, 2:P22, 3:C_DIS C_DIS, 5:0.5, 7:CPDAT9, 10:0, 13:#NO, 15:#NO
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT9
+FDAT_ACT=FP22
+BAS(#CP_PARAMS,0.5)
+GlueActData.TriggerDistance = 0
+GlueActData.Answer = #NO
+GlueActData.ChangeDoser = #NO
+Finish ( )
+LIN XP22 C_DIS C_DIS
+
+;ENDFOLD
+;ENDFOLD (Gluing)
+
+; GlueTech with spline motions
+;FOLD SLIN P11 CONT Vel=0.1 m/s CPDAT7 GlueOn Distance=-5 mm Gun=1 Check PrePressure=YES Tool[4]:Gripper Base[5]:GlueGun extTCP ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=glue.splineglueon; Kuka.IsGlobalPoint=False; Kuka.PointName=P11; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDAT7; Kuka.VelocityPath=0.1; Kuka.VelocityFieldEnabled=True; Kuka.ColDetectFieldEnabled=True; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=SLIN; GlueGunNumber=1; GlueTriggerDistance=-5; GlueDelay=0.2; GluePeriod=0.5; GluePressure=50; GlueCheckPrePressure=YES
+;ENDFOLD
+TRIGGER WHEN PATH = -5 DELAY = CheckPressureDelay(GlueActData.SystemNo, 1) DO CheckPressure(GlueActData.SystemNo)PRIO = -1
+TRIGGER WHEN PATH = -5 DELAY = Equipment[GlueActData.SystemNo, 1].GunOnDelay DO GlueOnUp(1) PRIO = -1
+SLIN XP11 WITH $VEL = SVEL_CP(0.1, , LCPDAT7), $TOOL = STOOL2(FP11), $BASE = SBASE(FP11.BASE_NO), $IPO_MODE = SIPO_MODE(FP11.IPO_FRAME), $LOAD = SLOAD(FP11.TOOL_NO), $ACC = SACC_CP(LCPDAT7), $ORI_TYPE = SORI_TYP(LCPDAT7), $APO = SAPO(LCPDAT7), $JERK = SJERK(LCPDAT7), $COLLMON_TOL_PRO[1] = USE_CM_PRO_VALUES(0) C_Spl
+;ENDFOLD
+;FOLD SLIN P12 CONT Vel=0.1 m/s CPDAT8 Glue BeadData=5 Distance=0 mm Set Param No=1 Tool[4]:Gripper Base[5]:GlueGun extTCP ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=glue.splineglueswitch; Kuka.IsGlobalPoint=False; Kuka.PointName=P12; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDAT8; Kuka.VelocityPath=0.1; Kuka.VelocityFieldEnabled=True; Kuka.ColDetectFieldEnabled=True; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=SLIN; GlueBeadData=5; GlueTriggerDistance=0; GlueSetParamNo=1
+;ENDFOLD
+TRIGGER WHEN PATH=0 DELAY=GlueMoveUpDelay( 5) DO GlueMoveUp( GlueActData.SystemNo, 5, 1) PRIO=-1
+SLIN XP12 WITH $VEL = SVEL_CP(0.1, , LCPDAT8), $TOOL = STOOL2(FP12), $BASE = SBASE(FP12.BASE_NO), $IPO_MODE = SIPO_MODE(FP12.IPO_FRAME), $LOAD = SLOAD(FP12.TOOL_NO), $ACC = SACC_CP(LCPDAT8), $ORI_TYPE = SORI_TYP(LCPDAT8), $APO = SAPO(LCPDAT8), $JERK = SJERK(LCPDAT8), $COLLMON_TOL_PRO[1] = USE_CM_PRO_VALUES(0) C_Spl
+;ENDFOLD
+;FOLD SLIN P21 CONT Vel=0.1 m/s CPDAT17 GlueOff Distance=-10 mm End Measurement=NO Change Doser=NO Tool[4]:Gripper Base[5]:GlueGun extTCP ;%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=glue.splineglueoff; Kuka.IsGlobalPoint=False; Kuka.PointName=P21; Kuka.BlendingEnabled=True; Kuka.MoveDataName=CPDAT17; Kuka.VelocityPath=0.1; Kuka.VelocityFieldEnabled=True; Kuka.ColDetectFieldEnabled=True; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; IlfCommand=SLIN; GlueTriggerDistance=-10; GlueDelay=0.2; GlueEndMeasurement=NO; GlueChangeDoser=NO
+;ENDFOLD
+TRIGGER WHEN PATH=-10 DELAY=Equipment[GlueActData.SystemNo, GlueActData.Disp_Gun].GunOffDelay DO GlueOffUp(#NO) PRIO=-1
+SLIN XP21 WITH $VEL = SVEL_CP(0.1, , LCPDAT17), $TOOL = STOOL2(FP21), $BASE = SBASE(FP21.BASE_NO), $IPO_MODE = SIPO_MODE(FP21.IPO_FRAME), $LOAD = SLOAD(FP21.TOOL_NO), $ACC = SACC_CP(LCPDAT17), $ORI_TYPE = SORI_TYP(LCPDAT17), $APO = SAPO(LCPDAT17), $JERK = SJERK(LCPDAT17), $COLLMON_TOL_PRO[1] = USE_CM_PRO_VALUES(0) C_Spl
+;ENDFOLD
+
+; Glue package with "Gl" commands
+;FOLD Gl Select TypId:2 SysNo:1 ProgNo:1 ParaNo:1 Stepping:Off
+;FOLD ;%{h}
+;Params IlfProvider=glue_tech; Gl_Cmd_Tech=Select; Gl_TypId=2; Gl_SysNo=1; Gl_ProgNo=1; Gl_ParaNo=1; Gl_Stepping=Off; Gl_Desc=
+;ENDFOLD
+Gl_Select (1,1,2,1,False,False)
+;ENDFOLD
+;FOLD Gl On LIN TypId:2 PointNo:1015 BeadNo:1 ParaNo:1 SysNo:1 GunNo:1 Distance:-10mm CONT Vel:0.3m/s Tool[51]:Gripper Base[11]:ExternalTool extTCP
+;FOLD ;%{h}
+;Params IlfProvider=glue_lin; ApplFDAT=FDAT; Kuka.BlendingEnabled=True; ApplLDAT=LDAT; Kuka.VelocityPath=0.3; Kuka.MovementParameterFieldEnabled=True; Gl_Cmd=On; Gl_Move=LIN; Gl_TypId=2; Gl_BeadNo=1; Gl_PointNo=1015; Gl_ParaNo=1; Gl_SysNo=1; Gl_GunNo=1; Gl_Distance=-10; Gl_Desc=
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = Lgl1P1015_2
+FDAT_ACT = Fgl1P1015_2
+BAS(#CP_PARAMS,0.3)
+Gl_On (1,2,1,1,1,0,0,True,1,1015,-10,0)
+LIN Xgl1P1015_2 C_DIS C_DIS
+;ENDFOLD
+;FOLD Gl Move LIN TypId:2 PointNo:1020 BeadNo:1 ParaNo:2 SysNo:1 Distance:1mm PrePreasure:Off CONT Vel:0.3m/s Tool[51]:Gripper Base[11]:ExternalTool extTCP
+;FOLD ;%{h}
+;Params IlfProvider=glue_lin; ApplFDAT=FDAT; Kuka.BlendingEnabled=True; ApplLDAT=LDAT; Kuka.VelocityPath=0.3; Kuka.MovementParameterFieldEnabled=True; Gl_Cmd=Move; Gl_Move=LIN; Gl_TypId=2; Gl_BeadNo=1; Gl_PointNo=1020; Gl_ParaNo=2; Gl_SysNo=1; Gl_Distance=1; Gl_PrePreasure=Off; Gl_Desc=
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = Lgl1P1020_2
+FDAT_ACT = Fgl1P1020_2
+BAS(#CP_PARAMS,0.3)
+Gl_Move (1,2,1,2,False,True,3,1020,1,0)
+LIN Xgl1P1020_2 C_DIS C_DIS
+;ENDFOLD
+;FOLD Gl Move CIRC TypId:2 HelpPointNo:1051 PointNo:1056 BeadNo:1 ParaNo:4 SysNo:1 Distance:-1mm PrePreasure:Off CONT Vel:0.3m/s Tool[51]:Gripper Base[11]:ExternalTool extTCP
+;FOLD ;%{h}
+;Params IlfProvider=glue_circ; ApplFDAT=FDAT; Kuka.BlendingEnabled=True; ApplLDAT=LDAT; Kuka.VelocityPath=0.3; Kuka.MovementParameterFieldEnabled=True; Gl_Cmd=Move; Gl_Move=CIRC; Gl_TypId=2; Gl_BeadNo=1; Gl_HelpPointNo=1051; Gl_PointNo=1056; Gl_ParaNo=4; Gl_SysNo=1; Gl_Distance=-1; Gl_PrePreasure=Off; Gl_Desc=
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = Lgl1P1056_2
+FDAT_ACT = Fgl1P1056_2
+BAS(#CP_PARAMS,0.3)
+Gl_Move (1,2,1,4,False,True,7,1056,-1,0)
+CIRC Xgl1P1051_2, Xgl1P1056_2 C_DIS C_DIS
+;ENDFOLD
+;FOLD Gl Off LIN TypId:2 PointNo:1215 BeadNo:1 ParaNo:1 SysNo:1 GunNo:1 Distance:-13mm CONT Vel:0.3m/s Tool[51]:Gripper Base[11]:ExternalTool extTCP
+;FOLD ;%{h}
+;Params IlfProvider=glue_lin; ApplFDAT=FDAT; Kuka.BlendingEnabled=True; ApplLDAT=LDAT; Kuka.VelocityPath=0.3; Kuka.MovementParameterFieldEnabled=True; Gl_Cmd=Off; Gl_Move=LIN; Gl_TypId=2; Gl_BeadNo=1; Gl_PointNo=1215; Gl_ParaNo=1; Gl_SysNo=1; Gl_GunNo=1; Gl_Distance=-13; Gl_Desc=
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = Lgl1P1215_2
+FDAT_ACT = Fgl1P1215_2
+BAS(#CP_PARAMS,0.3)
+Gl_Off (1,2,1,1,1,0,0,True,2,1215,-13,0)
+LIN Xgl1P1215_2 C_DIS C_DIS
+;ENDFOLD
+;FOLD Gl End SysNo:1 Fill:Fill
+;FOLD ;%{h}
+;Params IlfProvider=glue_tech; Gl_Cmd_Tech=End; Gl_SysNo=1; Gl_Fill=Fill; Gl_Desc=
+;ENDFOLD
+Gl_End (#Fill,1)
+;ENDFOLD
+
+; ServoGun
+;FOLD SG.INIT PTP SG1 Vel=100 % PDAT1 ServoGun=[1]: Gun Init=NEW Tool[1]:Tool1 Base[0];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=servogun.tipinitptp; Kuka.IsGlobalPoint=False; Kuka.PointName=SG1; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT1; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ServoGun.TipInitType=NEW; ServoGun.SgList=1; ServoGun.Cont=NO; ServoGun.Part=0
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT1
+FDAT_ACT = FSG1
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS(0)
+SG_INIT(XSG1, XSG1, 1, #NEW, 0, #NO, #SG_PTP)
+;ENDFOLD
+;FOLD SG.SPOT PTP SG2 Vel=100 % PDAT2 ProgNr=1 ServoGun=[1]: Gun Cont=NO Part=0 mm PartTol=1 mm Tool[1]:Tool1 Base[0];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=servogun.spotptp; Kuka.IsGlobalPoint=False; Kuka.PointName=SG2; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT2; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; EqTech.ParameterMode=OFF
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT2
+FDAT_ACT = FSG2
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS(0)
+SG_MOVE(XSG2, SG_SPOTHELPER, SSG2, #SG_PTP, EEQOFF, RSOFF)
+;ENDFOLD
+;FOLD SG.SPOT LIN SG5 Vel=0.5 m/s CPDAT01 ProgNr=501 ServoGun=[1]: Gun Cont=NO Part=0 mm PartTol=5 mm Tool[1]:Tool1 Base[0];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=servogun.spotlin; Kuka.IsGlobalPoint=False; Kuka.PointName=SG5; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT01; Kuka.VelocityPath=0.5; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; EqTech.ParameterMode=OFF
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT01
+FDAT_ACT = FSG5
+BAS(#CP_PARAMS, 0.5)
+SET_CD_PARAMS(0)
+SG_MOVE(XSG5, SG_SPOTHELPER, SSG5, #SG_LIN, EEQOFF, RSOFF)
+;ENDFOLD
+;FOLD SG.ForceClose PTP SG3 Vel=100 % PDAT3 ServoGun=[1]: Gun Plate=0 mm Force=3500 N Tool[1]:WeldGun Base[0];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=servogun.forcecloseptp; Kuka.IsGlobalPoint=False; Kuka.PointName=SG3; Kuka.BlendingEnabled=False; Kuka.MoveDataPtpName=PDAT3; Kuka.VelocityPtp=100; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ServoGun.SgList=1; ServoGun.ForceCloseForce=3500; ServoGun.ForceCloseTool=0; ServoGun.TipPress=False; EqTech.ParameterMode=OFF
+;ENDFOLD
+$BWDSTART = FALSE
+PDAT_ACT = PPDAT3
+FDAT_ACT = FSG3
+BAS(#PTP_PARAMS, 100.0)
+SET_CD_PARAMS(0)
+SG_ForceClose(XSG3, 1, 0, 3500, #SG_PTP)
+;ENDFOLD
+;FOLD SG.TipDress LIN SG1 Vel=0.5 m/s CPDAT06 ServoGun=[1]: Gun DressTool=5 mm ProgNr=501 Tool[1]:Tool1 Base[0];%{PE}
+;FOLD Parameters ;%{h}
+;Params IlfProvider=servogun.tipdresslin; Kuka.IsGlobalPoint=False; Kuka.PointName=SG1; Kuka.BlendingEnabled=False; Kuka.MoveDataName=CPDAT06; Kuka.VelocityPath=0.5; Kuka.CurrentCDSetIndex=0; Kuka.MovementParameterFieldEnabled=True; ServoGun.SgList=1; ServoGun.DressForce=1200; ServoGun.DressTool=5; ServoGun.DressProgNr=501; ServoGun.DressTime=0; ServoGun.DressAirComp=NO; ServoGun.DressAirCompTrigger=0
+;ENDFOLD
+$BWDSTART = FALSE
+LDAT_ACT = LCPDAT06
+FDAT_ACT = FSG1
+BAS(#CP_PARAMS, 0.5)
+SET_CD_PARAMS(0)
+SG_CompensatePath  = 0
+SG_AirCompCyl = #NO
+SG_TipDress(XSG1, 1, 5, 1200, #SG_LIN, 501, 0)
+;ENDFOLD
+
+; SpotTech (KRC2)
+;FOLD PTP PS1 PS1 SPOT Gun= 1 RETR CLS PS1 Tool[1]:WeldGun Base[0];%{PE}%R 6.0.16,%MKUKATPSPOT,%CSPOT,%VPTP,%P 1:PTP, 2:PS1, 3:, 5:100, 7:PS1, 10:1, 12:#FIRST, 14:#CLO, 16:1, 18:1, 20:0, 22:0, 24:0, 25:PS1
+$BWDSTART=FALSE
+PDAT_ACT=PPS1
+FDAT_ACT=FPS1
+BAS(#PTP_PARAMS,PPS1.VEL)
+S_ACT.GUN=1
+S_ACT.PAIR=SDEFAULT.PAIR
+S_ACT.RETR=#CLO
+S_ACT.CLO_TM=SPS1.CLO_TM
+S_ACT.PGNO1=SPS1.PGNO1
+S_ACT.PGNO2=SDEFAULT.PGNO2
+S_ACT.PRESS1=SPS1.PRESS1
+S_ACT.PRESS2=SDEFAULT.PRESS2
+S_READY=FALSE
+USERSPOT(#ADVSPOT, S_ACT)
+TRIGGER WHEN DISTANCE=1 DELAY=SPS1.CLO_TM DO USERSPOT(#PRESPOT, S_ACT) PRIO=-1
+TRIGGER WHEN DISTANCE=1 DELAY=0.0 DO USERSPOT(#SPOT, S_ACT) PRIO=-1
+PTP XPS1
+WAIT FOR S_READY
+;ENDFOLD
+;FOLD LIN PS11 PS11 SPOT Gun= 1 RETR CLS PS11 Tool[1]:WeldGun Base[0];%{PE}%R 6.0.16,%MKUKATPSPOT,%CSPOT,%VLIN,%P 1:LIN, 2:PS11, 3:, 5:1, 7:PS11, 10:1, 12:#FIRST, 14:#CLO, 16:1, 18:1, 20:0, 22:0, 24:0, 25:PS11
+$BWDSTART=FALSE
+LDAT_ACT=LPS11
+FDAT_ACT=FPS11
+BAS(#CP_PARAMS,LPS11.VEL)
+S_ACT.GUN=1
+S_ACT.PAIR=SDEFAULT.PAIR
+S_ACT.RETR=#CLO
+S_ACT.CLO_TM=SPS11.CLO_TM
+S_ACT.PGNO1=SPS11.PGNO1
+S_ACT.PGNO2=SDEFAULT.PGNO2
+S_ACT.PRESS1=SPS11.PRESS1
+S_ACT.PRESS2=SDEFAULT.PRESS2
+S_READY=FALSE
+USERSPOT(#ADVSPOT, S_ACT)
+TRIGGER WHEN DISTANCE=1 DELAY=SPS11.CLO_TM DO USERSPOT(#PRESPOT, S_ACT) PRIO=-1
+TRIGGER WHEN DISTANCE=1 DELAY=0.0 DO USERSPOT(#SPOT, S_ACT) PRIO=-1
+LIN XPS11
+WAIT FOR S_READY
+;ENDFOLD
+;FOLD PTP r2_home r2_home RETR CLS Gun= 1 Tool[1]:WeldGun Base[0];%{PE}%R 6.0.16,%MKUKATPSPOT,%CRETR,%VPTP,%P 1:PTP, 2:r2_home, 3:, 5:100, 7:r2_home, 9:#CLO, 11:1, 13:#FIRST
+$BWDSTART=FALSE
+PDAT_ACT=Pr2_home
+FDAT_ACT=Fr2_home
+BAS(#PTP_PARAMS,Pr2_home.VEL)
+S_ACT.GUN=1
+S_ACT.PAIR=#FIRST
+S_ACT.RETR=#CLO
+S_READY=FALSE
+TRIGGER WHEN DISTANCE=1 DELAY=0.0 DO USERSPOT(#RETR, S_ACT) PRIO=-1
+PTP Xr2_home
+WAIT FOR S_READY
+;ENDFOLD
+
+; ServoTech (KRC2)
+;FOLD INIT ServoGun=1 New;%{PE}%R 4.1.28,%MKUKATPSERVOTECH,%CInitAC,%VAC_Init,%P 2:1, 3:#INIT_FIRST
+$BWDSTART=FALSE
+FDAT_ACT=FINIT1
+BAS(#FRAMES)
+EG_EXTAX_ACTIVE=EG_SERVOGUN_EXAXIS[1]
+P_INIT=$POS_ACT
+PTP P_INIT
+CMD=#INIT_FIRST
+EG_SPOT_POINT=P_INIT
+EG_SPOT( )
+PTP P_INIT
+;ENDFOLD
+;FOLD PTP SG020 Vel=100 % PDAT57 ProgNr=200 ServoGun=1 Part=0 mm Force=5 kN Tool[1]:WeldGun Base[0];%{PE}%R 4.1.28,%MKUKATPSERVOTECH,%CSpotTC,%VPTP,%P 1:PTP, 2:SG020, 3:, 5:100, 7:PDAT57, 9:200, 11:1, 13:, 15:0, 18:5, 21:0, 24:0, 27:5, 30:0, 33:WTDAT8
+$BWDSTART=FALSE
+PDAT_ACT=PPDAT57
+FDAT_ACT=FSG020
+BAS(#PTP_PARAMS,100)
+EG_SPOT_POINT_NAME[]="SG020"
+EG_EXTAX_ACTIVE=EG_SERVOGUN_EXAXIS[1]
+EG_THICKNESS=0
+EG_GUN_FORCE=5
+EG_COMP_HELP=0
+EG_COMPENSATE_PATH=0
+EG_PROGRAM_NUMBER=200
+EG_HELPPOINT=EG_CHTIP(XSG020)
+PTP EG_HELPPOINT
+EG_APPROX_OPEN=FALSE
+CMD=#SPOT
+EG_SPOT_POINT=EG_HELPPOINT
+EG_SPOT( )
+PTP EG_HELPPOINT
+CMD=#STOP_POINT_END
+EG_SPOT_POINT=EG_HELPPOINT
+EG_SPOT( )
+;ENDFOLD
+;FOLD LIN SG023 Vel=0.5 m/s CPDAT100 TipDress ProgNr=200 ServoGun=1 Part=12 mm Force=1.5 kN Tool[1]:WeldGun Base[0];%{PE}%R 4.1.30,%MKUKATPSERVOTECH,%CSpotDressTC,%VLIN,%P 1:LIN, 2:SG023, 3:, 5:0.5, 7:CPDAT100, 10:200, 12:1, 14:12, 17:1.5, 20:0, 23:0, 26:5, 29:0, 32:WTDAT12
+$BWDSTART=FALSE
+LDAT_ACT=LCPDAT100
+FDAT_ACT=FSG023
+BAS(#CP_PARAMS,0.5)
+EG_EXTAX_ACTIVE=EG_SERVOGUN_EXAXIS[1]
+EG_THICKNESS=12
+EG_GUN_FORCE=1.5
+EG_COMP_HELP=0
+EG_COMPENSATE_PATH=0
+EG_PROGRAM_NUMBER=200
+EG_HELPPOINT=EG_CHTIP(XSG023)
+LIN EG_HELPPOINT
+CMD=#TIP_DRESSING
+EG_SPOT_POINT=EG_HELPPOINT
+EG_SPOT( )
+LIN EG_HELPPOINT
+CMD=#STOP_POINT_END
+EG_SPOT_POINT=EG_HELPPOINT
+EG_SPOT( )
+;ENDFOLD
+
+; User tech package
+;FOLD SPOT.Init GunPos=180 mm;%{PE}%MKUKATPUSER
+
+spot_b_InitSpotActive=TRUE
+TRIGGER WHEN DISTANCE=0 DELAY=0 DO sg_First_Init (180) PRIO=-1
+
+;ENDFOLD
+;FOLD SPOT.MoveGun_PTP P070, GunPos=70 mm, Vel=100 %, Acc=100 %, Tool=1, Base=5;%{PE}%MKUKATPUSER
+
+$BWDSTART = FALSE
+PDAT_ACT = PP070
+FDAT_ACT = FP070
+BAS (#PTP_PARAMS,100)
+spot_b_GunMoveFinished=FALSE
+TRIGGER WHEN DISTANCE=1 DELAY=0 DO sg_MoveGun (70,TRUE) PRIO=-1
+PTP XP070
+WAIT FOR spot_b_GunMoveFinished
+
+;ENDFOLD
+;FOLD SPOT.Weld_PTP 1000017, Typ_Id=1, Spot_Nr=17, Thickness=2.15 mm, GunPos=180 mm, Vel=100 %, Acc=100 %, Tool=1, Base=5;%{PE}%MKUKATPUSER
+
+$BWDSTART = FALSE
+PDAT_ACT = P1000017
+FDAT_ACT = F1000017
+BAS (#PTP_PARAMS,100)
+spot_b_SpotFinished=FALSE
+sw_Advspot (1,17)
+TRIGGER WHEN DISTANCE=1 DELAY=-200 DO sw_PreSpot () PRIO=-1
+TRIGGER WHEN DISTANCE=1 DELAY=0 DO sw_Spot (1,17,180,2.15) PRIO=-1
+PTP X1000017
+WAIT FOR spot_b_SpotFinished
+
+;ENDFOLD
+;FOLD SPOT.Weld_LIN 1000013, Typ_Id=1, Spot_Nr=13, Thickness=2.15 mm, GunPos=30 mm, Vel=2 m/s, Acc=100 %, Tool=1, Base=5;%{PE}%MKUKATPUSER
+
+$BWDSTART = FALSE
+LDAT_ACT = L1000013
+FDAT_ACT = F1000013
+BAS (#CP_PARAMS,2)
+spot_b_SpotFinished=FALSE
+sw_Advspot (1,13)
+TRIGGER WHEN DISTANCE=1 DELAY=-200 DO sw_PreSpot () PRIO=-1
+TRIGGER WHEN DISTANCE=1 DELAY=0 DO sw_Spot (1,13,30,2.15) PRIO=-1
+LIN X1000013
+WAIT FOR spot_b_SpotFinished
+
+;ENDFOLD
+
+; GripperTech
+;FOLD Gripper SET [1]Gripper1 State=[1]OPEN Wait 0[s] Check with Strategy 1 ;%{PE}
+;FOLD Parameters Parameters ;%{h}
+;Params IlfProvider=GripperTech.GripperSet;setgripper=1;setstate=1;setcont=nocont;waittime=0;errorstrategy=1
+;ENDFOLD
+GRPg_SetStateAndCheck(1, 1, 0, 1)
+;ENDFOLD
+
+; No motion, but the fold text looks like one
+;FOLD Spline implementation
+;TRIGGER WHEN PATH=0 ONSTART DELAY=0 DO TQM_MON_ON(TM4) PRIO=-1
+;TRIGGER WHEN PATH=0 DELAY=-12 DO TQM_MON_OFF(TM4) PRIO=-1
+;SPL XP#
+;ENDFOLD
+END

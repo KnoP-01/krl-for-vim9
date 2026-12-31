@@ -1,0 +1,1094 @@
+&ACCESS RVO
+&COMMENT ALT_Ablauf Depalletierung
+&PARAM EDITMASK = Folge999[1-999]
+&PARAM TEMPLATE = C:\KRC\Roboter\Template\vorgabe
+&PARAM TPVW_VERSION = 8.6.0
+&PARAM DISKPATH = KRC:\R1\Folgen
+DEF Folge310()
+   ; FOLD ;%{H} %MKUKATPVW
+   SPS_N=-1
+   VW (#VW_AUE_INIT,TRUE)
+   PENTER:
+   INTERRUPT DECL 10 WHEN $CYCFLAG[254]==FALSE DO VW(#FB_STOP,TRUE)
+   INTERRUPT DECL 99 WHEN $SPL_BLOCK_LINE_SELECT==TRUE DO VW(#MPARA_LOGIC,TRUE,,,,,FALSE)
+   INTERRUPT ON 10
+   INTERRUPT ON 99
+   INT10=TRUE
+   ; ENDFOLD
+   ;FOLD PTP VB=10% VE=0% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:10, 4:%, 5: VE=, 6:0, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:0, 20:-1, 21:1
+      ;FOLD 1: TECH3 Roboter GRDST-Folge Techaufruf=EIN ;%{SE}%MKUKATPVW %CVW_SPS %VUSER %P 2:TECH3.Roboter CN=307 P1=1 P2=2 P3=0 P4=0 P5=0 P6=0 P7=1 P8=1 P9=1 P10=EIN,3:USER
+      ;ENDFOLD
+      ;FOLD 2: A15 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A15 = EIN,3:BOASG
+      ;ENDFOLD
+      ;FOLD {H}
+         SPS_FERTIG=FALSE
+         INTERRUPT DECL 10 WHEN $CYCFLAG[254]==FALSE DO VW(#FB_STOP,TRUE)
+         INTERRUPT DECL 99 WHEN $SPL_BLOCK_LINE_SELECT==TRUE DO VW(#MPARA_LOGIC,TRUE,,,,,FALSE)
+         INTERRUPT ON 10
+         INTERRUPT ON 99
+         INT10=TRUE
+         VW(#VW_INIT,TRUE)
+         VW_USR_R (#USR_INIT)
+         TRIGGER  WHEN DISTANCE=1 DELAY=-0.1 DO P0_MERKER=TRUE
+         VW_MPARA_ACT=P0_D
+         Act_P1 = P0
+         Act_P2 = P0
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(1) PRIO=-1
+         VW_USER(#USR_ADV,307,1,2,0,0,0,0,1,1,1,TRUE)
+         VW_USR_R(#USR_ADV,307,1,2,0,0,0,0,1,1,1,TRUE)
+         PTP P0
+         $ADVANCE=DEF_ADVANCE
+         WAIT FOR SPS_FERTIG
+         VW_USER(#USR_MAIN,307,1,2,0,0,0,0,1,1,1,TRUE)
+         VW_USR_R(#USR_MAIN,307,1,2,0,0,0,0,1,1,1,TRUE)
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD Warte auf Folgenstart ;%{SE}%MKUKATPVW,%C,%V
+      VW(#VW_AUE_WAIT,TRUE )
+      IF N_VW==TRUE THEN
+         GOTO PEXIT
+      ENDIF
+   ;ENDFOLD
+   ;FOLD -- KLT Greifen -- ;%{PSE}%MKUKATPVW,%CVW_COM,%VCOMMENT,%P 1:Comment:, 2:KLT Greifen
+      ;FOLD {H}
+         M_COMMENT("KLT Greifen")
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=0% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:0, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:1, 20:-1, 21:2
+      ;FOLD 1: FB PSPS = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = EIN,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD 2: t1 ( EIN ) = 0 [1/10Sek] ;%{SE}%MKUKATPVW %CVW_SPS %VTASG %P 2:t1 ( EIN ) = 0 [1/10Sek],3:TASG
+      ;ENDFOLD
+      ;FOLD 3: -- Stellungsfreigaben -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Stellungsfreigaben --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 4: A76 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A76 = EIN,3:BOASG
+      ;ENDFOLD
+      ;FOLD 5: A80 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A80 = EIN,3:BOASG
+      ;ENDFOLD
+      ;FOLD 6: -- Grundstellung Aus -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Grundstellung Aus --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 7: A15 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A15 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 8: -- Greifergrundstellung -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Greifergrundstellung --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 9: WARTE BIS M1 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS M1,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 10: WARTE BIS E23 & E80 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS E23 & E80,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 11: WARTE BIS !F950 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS !F950,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 12: F950 = !F886 ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F950 = !F886,3:BOASG
+      ;ENDFOLD
+      ;FOLD 13: WARTE BIS F886 & !F950 + F945 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS F886 & !F950 + F945,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 14: FB PSPS = M1 & M30 & E80 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & E80 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P1_D
+         Act_P1 = P1
+         Act_P2 = P1
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(2) PRIO=-1
+         PTP P1
+         $ADVANCE=DEF_ADVANCE
+         WAIT FOR SPS_FERTIG
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD GOTO Label 2 = F945 ;%{PSE}%MKUKATPVW,%CCONTROL,%VJUMP,%P 1:GOTO Label, 2:2, 3:=, 4:F945
+      ;FOLD  ;%{H}
+         CONTINUE
+         IF $FLAG[945] THEN
+            CONTINUE
+            GOTO Label2
+         ENDIF
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD Label 1 ;%{PSE}%MKUKATPVW,%CCONTROL,%VLABEL,%P 1:Label, 2:1
+      ;FOLD  ;%{H}
+         Label1:
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=100% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:2, 20:-1, 21:3
+      ;FOLD WARTE ONL E80 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE ONL E80,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 1: t2 ( EIN ) = t1 [1/10Sek] ;%{SE}%MKUKATPVW %CVW_SPS %VTASG %P 2:t2 ( EIN ) = t1 [1/10Sek],3:TASG
+      ;ENDFOLD
+      ;FOLD 2: t2 ( EIN ) = STOP ;%{SE}%MKUKATPVW %CVW_SPS %VTSTOP %P 2:t2 ( EIN ) = STOP,3:TSTOP
+      ;ENDFOLD
+      ;FOLD 3: t1 ( EIN ) = 0 [1/10Sek] ;%{SE}%MKUKATPVW %CVW_SPS %VTASG %P 2:t1 ( EIN ) = 0 [1/10Sek],3:TASG
+      ;ENDFOLD
+      ;FOLD 4: A80 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A80 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 5: FB PSPS = M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD 6: SPSMAKRO75 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO75 = EIN,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 7: -- Greifer oeffnen ohne Abfrage -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Greifer oeffnen ohne Abfrage --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 8: SPSMAKRO31 = F931 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO31 = F931,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 9: SPSMAKRO41 = F932 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO41 = F932,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 10: SPSMAKRO71 = F933 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO71 = F933,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 11: FB PSPS = M1 & M30 & E80 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & E80 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P2_D
+         Act_P1 = P2
+         Act_P2 = P2
+         VW(#MPARA,TRUE)
+         UES_RES=SELECT(#MAKRO,75,TRUE,,,,,TRUE) * SELECT(#MAKRO,31,TRUE,,,,,TRUE) * SELECT(#MAKRO,41,TRUE,,,,,TRUE) * SELECT(#MAKRO,71,TRUE,,,,,TRUE)
+         SPS_FERTIG=UES_RES>0
+         SPS_TIMEOUT_RES=SPS_TIMEOUT*UES_RES
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(3+10000*UES_RES) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT_RES
+         PTP P2 C_PTP C_VEL
+         $ADVANCE=UES_RES*DEF_ADVANCE
+         $ADVANCE=DEF_ADVANCE
+         CONTINUE
+         WAIT FOR SPS_FERTIG
+         $LOOP_MSG[]="E80"
+         $LOOP_CONT=TRUE
+         CONTINUE
+         WAIT FOR ($IN[80]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+         $LOOP_MSG[]="                                                                                                                                "
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=100% ACC=100% RobWzg=1 Base=31 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:31, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:3, 20:-1, 21:4
+      ;FOLD 1: FB PSPS = M1 & M30 & E80 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & E80 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P3_D
+         Act_P1 = P3
+         Act_P2 = P3
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10004) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P3 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD LIN VB=2000[mm/s] VE=0% ACC=100% RobWzg=1 Base=31 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VLIN,%P 1:2, 2: VB=, 3:2000, 4:[mm/s], 5: VE=, 6:0, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:31, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:4, 20:-1, 21:5
+      ;FOLD 1: FB PSPS = M30 & E80 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M30 & E80 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD 2: F940 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F940 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 3: -- Greifer offen Abfrage -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Greifer offen Abfrage --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 4: WARTE BIS F931 & !F932 & !F933 + !F931 & F932 & !F933 + !F931 & !F932 & F933 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS F931 & !F932 & !F933 + !F931 & F932 & !F933 + !F931 & !F932 & F933,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 5: SPSMAKRO32 = F931 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO32 = F931,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 6: SPSMAKRO42 = F932 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO42 = F932,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 7: SPSMAKRO72 = F933 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO72 = F933,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 8: FB PSPS = M30 & E80 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M30 & E80 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P4_D
+         Act_P1 = P4
+         Act_P2 = P4
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(5) PRIO=-1
+         LIN P4
+         $ADVANCE=DEF_ADVANCE
+         WAIT FOR SPS_FERTIG
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD -- KLT Entnahmeposition -- ;%{PSE}%MKUKATPVW,%CVW_COM,%VCOMMENT,%P 1:Comment:, 2:KLT Entnahmeposition
+      ;FOLD {H}
+         M_COMMENT("KLT Entnahmeposition")
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD LIN VB=1500[mm/s] VE=0% ACC=100% RobWzg=1 Base=31 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VLIN,%P 1:2, 2: VB=, 3:1500, 4:[mm/s], 5: VE=, 6:0, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:31, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:5, 20:-1, 21:6
+      ;FOLD 1: FB PSPS = M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD 2: WARTE BIS M2 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS M2,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 3: -- Greifer schliessen -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Greifer schliessen --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 4: SPSMAKRO33 = F931 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO33 = F931,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 5: SPSMAKRO43 = F932 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO43 = F932,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 6: SPSMAKRO73 = F933 ;%{SE}%MKUKATPVW %CVW_SPS %VMAKRO %P 2:SPSMAKRO73 = F933,3:MAKRO
+      ;ENDFOLD
+      ;FOLD 7: -- Teilarbeitsfertigmeldung -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Teilarbeitsfertigmeldung --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 8: TECH4 Prozessgeraet Handling Steuerung=Nr1 Greifer=Nr1 Teilarbeitsfertigmeldung 1 Prozessgeraete-Nr=1 Techaufruf=EIN ;%{SE}%MKUKATPVW %CVW_SPS %VUSER %P 2:TECH4.Prozessgeraet CN=403 P1=1 P2=1 P3=11 P4=1 P5=1 P6=1 P7=1 P8=1 P9=1 P10=EIN,3:USER
+      ;ENDFOLD
+      ;FOLD 9: WARTE BIS M2 & E23 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS M2 & E23,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 10: F941 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F941 = EIN,3:BOASG
+      ;ENDFOLD
+      ;FOLD 11: WARTE BIS E76 & M3 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS E76 & M3,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 12: A76 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A76 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 13: FB PSPS = M2 & M30 & M3 & E76 & E80 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M2 & M30 & M3 & E76 & E80 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P5_D
+         Act_P1 = P5
+         Act_P2 = P5
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(6) PRIO=-1
+         VW_USER(#USR_ADV,403,1,1,11,1,1,1,1,1,1,TRUE)
+         VW_USR_R(#USR_ADV,403,1,1,11,1,1,1,1,1,1,TRUE)
+         LIN P5
+         $ADVANCE=DEF_ADVANCE
+         WAIT FOR SPS_FERTIG
+         VW_USER(#USR_MAIN,403,1,1,11,1,1,1,1,1,1,TRUE)
+         VW_USR_R(#USR_MAIN,403,1,1,11,1,1,1,1,1,1,TRUE)
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD LIN VB=2000[mm/s] VE=100% ACC=100% RobWzg=1 Base=31 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VLIN,%P 1:2, 2: VB=, 3:2000, 4:[mm/s], 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:31, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:6, 20:-1, 21:7
+      ;FOLD 1: FB PSPS = M2 & M30 & M3 & E76 & E80 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M2 & M30 & M3 & E76 & E80 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P6_D
+         Act_P1 = P6
+         Act_P2 = P6
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10007) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         LIN P6 C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD -- ----- -- ;%{PSE}%MKUKATPVW,%CVW_COM,%VCOMMENT,%P 1:Comment:, 2:-----
+      ;FOLD {H}
+         M_COMMENT("-----")
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD -- KLT Absetzen -- ;%{PSE}%MKUKATPVW,%CVW_COM,%VCOMMENT,%P 1:Comment:, 2:KLT Absetzen
+      ;FOLD {H}
+         M_COMMENT("KLT Absetzen")
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=50% VE=100% ACC=40% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:50, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:40, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:7, 20:-1, 21:8
+      ;FOLD 1: A80 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A80 = EIN,3:BOASG
+      ;ENDFOLD
+      ;FOLD 2: F950 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F950 = EIN,3:BOASG
+      ;ENDFOLD
+      ;FOLD 3: FB PSPS = M2 & M30 & M3 & E76 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M2 & M30 & M3 & E76 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P7_D
+         Act_P1 = P7
+         Act_P2 = P7
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10008) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P7 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=40% VE=100% ACC=15% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:40, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:15, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:8, 20:-1, 21:9
+      ;FOLD 1: FB PSPS = M2 & M30 & M3 & E76 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M2 & M30 & M3 & E76 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P8_D
+         Act_P1 = P8
+         Act_P2 = P8
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10009) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P8 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD -- Ablageband auf frei pruefen -- ;%{PSE}%MKUKATPVW,%CVW_COM,%VCOMMENT,%P 1:Comment:, 2:Ablageband auf frei pruefen
+      ;FOLD {H}
+         M_COMMENT("Ablageband auf frei pruefen")
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=35% VE=100% ACC=20% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:35, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:20, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:9, 20:-1, 21:10
+      ;FOLD 1: FB PSPS = M2 & M30 & M3 & E76 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M2 & M30 & M3 & E76 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P9_D
+         Act_P1 = P9
+         Act_P2 = P9
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10010) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P9 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=40% VE=100% ACC=35% RobWzg=1 Base=2 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:40, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:35, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:2, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:10, 20:-1, 21:11
+      ;FOLD 1: -- FB ohne E76 und M3 da die LS schon belegt werden -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- FB ohne E76 und M3 da die LS schon belegt werden --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 2: F940 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F940 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 3: F941 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F941 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 4: FB PSPS = M2 & M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M2 & M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P10_D
+         Act_P1 = P10
+         Act_P2 = P10
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10011) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P10 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD -- Ablege UP Aufruf -- ;%{PSE}%MKUKATPVW,%CVW_COM,%VCOMMENT,%P 1:Comment:, 2:Ablege UP Aufruf
+      ;FOLD {H}
+         M_COMMENT("Ablege UP Aufruf")
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD LIN VB=200[mm/s] VE=0% ACC=30% RobWzg=1 Base=2 SPSTrig=0[1/100s] PU ;%{P}%MKUKATPVW,%CMOVE8,%VLIN,%P 1:2, 2: VB=, 3:200, 4:[mm/s], 5: VE=, 6:0, 7:%, 8: ACC=, 9:30, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:2, 15: SPSTrig=, 16:0, 17:[1/100s], 18:PU, 19:11, 20:-1, 21:12
+      ;FOLD 1: FB PSPS = M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD 2: F1 = M4 & !M5 & !M6 ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F1 = M4 & !M5 & !M6,3:BOASG
+      ;ENDFOLD
+      ;FOLD 3: F2 = !M4 & M5 & !M6 ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F2 = !M4 & M5 & !M6,3:BOASG
+      ;ENDFOLD
+      ;FOLD 4: F3 = !M4 & !M5 & M6 ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F3 = !M4 & !M5 & M6,3:BOASG
+      ;ENDFOLD
+      ;FOLD 5: WARTE BIS F1 + F2 + F3 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS F1 + F2 + F3,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 6: FB PSPS = M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD UP1 = F1 ;%{SE}%MKUKATPVW %CVW_SPS %VUP %P 2:UP1 = F1,3:UP
+      ;ENDFOLD
+      ;FOLD UP2 = F2 ;%{SE}%MKUKATPVW %CVW_SPS %VUP %P 2:UP2 = F2,3:UP
+      ;ENDFOLD
+      ;FOLD UP3 = F3 ;%{SE}%MKUKATPVW %CVW_SPS %VUP %P 2:UP3 = F3,3:UP
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P11_D
+         Act_P1 = P11
+         Act_P2 = P11
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(12) PRIO=-1
+         LIN P11
+         $ADVANCE=DEF_ADVANCE
+         WAIT FOR SPS_FERTIG
+         SEL_RES=SELECT(#UP,1,$FLAG[1])
+         SEL_RES=SELECT(#UP,2,$FLAG[2])
+         SEL_RES=SELECT(#UP,3,$FLAG[3])
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=50% VE=100% ACC=100% RobWzg=1 Base=2 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:50, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:2, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:12, 20:-1, 21:13
+      ;FOLD 1: FB PSPS = M1 & M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD 2: A76 = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A76 = EIN,3:BOASG
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P12_D
+         Act_P1 = P12
+         Act_P2 = P12
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10013) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P12 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD -- ------ -- ;%{PSE}%MKUKATPVW,%CVW_COM,%VCOMMENT,%P 1:Comment:, 2:------
+      ;FOLD {H}
+         M_COMMENT("------")
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=100% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:13, 20:-1, 21:14
+      ;FOLD WARTE ONL F886 + F946 + (F945 & E71) + F891 ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE ONL F886 + F946 + (F945 & E71) + F891,3:WBOASG
+      ;ENDFOLD
+      ;FOLD 1: -- nach diesem warte online muessen noch mindestens 2 Punkte rein -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- nach diesem warte online muessen noch mindestens 2 Punkte rein --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 2: FB PSPS = M1 & M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P13_D
+         Act_P1 = P13
+         Act_P2 = P13
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10014) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P13 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+         $LOOP_MSG[]="F886 + F946 + (F945 & E71) + F891"
+         $LOOP_CONT=TRUE
+         CONTINUE
+         WAIT FOR ($FLAG[886] OR $FLAG[946] OR ($FLAG[945] AND $IN[71]) OR $FLAG[891]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+         $LOOP_MSG[]="                                                                                                                                "
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=100% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:14, 20:-1, 21:15
+      ;FOLD 1: FB PSPS = M1 & M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P14_D
+         Act_P1 = P14
+         Act_P2 = P14
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10015) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P14 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=100% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:15, 20:-1, 21:16
+      ;FOLD 1: FB PSPS = M1 & M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P15_D
+         Act_P1 = P15
+         Act_P2 = P15
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10016) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P15 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=100% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:100, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:16, 20:-1, 21:17
+      ;FOLD 1: FB PSPS = M1 & M30 & M7 ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = M1 & M30 & M7,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P16_D
+         Act_P1 = P16
+         Act_P2 = P16
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(10017) PRIO=-1 UP_TIME_OUT=SPS_TIMEOUT
+         PTP P16 C_PTP C_VEL
+         $ADVANCE=DEF_ADVANCE
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD GOTO Label 1 = F886 ;%{PSE}%MKUKATPVW,%CCONTROL,%VJUMP,%P 1:GOTO Label, 2:1, 3:=, 4:F886
+      ;FOLD  ;%{H}
+         CONTINUE
+         IF $FLAG[886] THEN
+            CONTINUE
+            GOTO Label1
+         ENDIF
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD Label 2 ;%{PSE}%MKUKATPVW,%CCONTROL,%VLABEL,%P 1:Label, 2:2
+      ;FOLD  ;%{H}
+         Label2:
+      ;ENDFOLD
+   ;ENDFOLD
+   ;FOLD PTP VB=100% VE=0% ACC=100% RobWzg=1 Base=0 SPSTrig=0[1/100s] P ;%{P}%MKUKATPVW,%CMOVE8,%VPTP,%P 1:1, 2: VB=, 3:100, 4:%, 5: VE=, 6:0, 7:%, 8: ACC=, 9:100, 10:%, 11: RobWzg=, 12:1, 13: Base=, 14:0, 15: SPSTrig=, 16:0, 17:[1/100s], 18:P, 19:17, 20:-1, 21:18
+      ;FOLD 1: FB PSPS = EIN ;%{SE}%MKUKATPVW %CVW_SPS %VFBPSPS %P 2:FB PSPS = EIN,3:FBPSPS
+      ;ENDFOLD
+      ;FOLD 2: F945 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:F945 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 3: -- Handshake Palette leer -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Handshake Palette leer --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 4: A79 = F891 ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A79 = F891,3:BOASG
+      ;ENDFOLD
+      ;FOLD 5: WARTE BIS (E79 & F891) + (!E79 & !F891) ;%{SE}%MKUKATPVW %CVW_SPS %VWBOASG %P 2:WARTE BIS (E79 & F891) + (!E79 & !F891),3:WBOASG
+      ;ENDFOLD
+      ;FOLD 6: A79 = AUS ;%{SE}%MKUKATPVW %CVW_SPS %VBOASG %P 2:A79 = AUS,3:BOASG
+      ;ENDFOLD
+      ;FOLD 7: -- Gesamtarbeitsfertigmeldung -- ;%{SE}%MKUKATPVW %CVW_COM %VCOMMENT %P 2:-- Gesamtarbeitsfertigmeldung --,3:VW_COMMENT
+      ;ENDFOLD
+      ;FOLD 8: TECH4 Prozessgeraet Gesamtarbeitsfertigmeldung 15 Techaufruf=EIN ;%{SE}%MKUKATPVW %CVW_SPS %VUSER %P 2:TECH4.Prozessgeraet CN=403 P1=0 P2=0 P3=0 P4=15 P5=0 P6=1 P7=1 P8=1 P9=1 P10=EIN,3:USER
+      ;ENDFOLD
+      ;FOLD 9: TECH3 Roboter LPTK-Folge Techaufruf=EIN ;%{SE}%MKUKATPVW %CVW_SPS %VUSER %P 2:TECH3.Roboter CN=307 P1=2 P2=2 P3=0 P4=0 P5=0 P6=0 P7=1 P8=1 P9=1 P10=EIN,3:USER
+      ;ENDFOLD
+      ;FOLD {H}
+         VW_MPARA_ACT=P17_D
+         Act_P1 = P17
+         Act_P2 = P17
+         VW(#MPARA,TRUE)
+         SPS_FERTIG=FALSE
+         TRIGGER WHEN DISTANCE=1 DELAY=0 DO SPS_TRIG(18) PRIO=-1
+         VW_USER(#USR_ADV,403,0,0,0,15,0,1,1,1,1,TRUE)
+         VW_USR_R(#USR_ADV,403,0,0,0,15,0,1,1,1,1,TRUE)
+         VW_USER(#USR_ADV,307,2,2,0,0,0,0,1,1,1,TRUE)
+         VW_USR_R(#USR_ADV,307,2,2,0,0,0,0,1,1,1,TRUE)
+         PTP P17
+         $ADVANCE=DEF_ADVANCE
+         WAIT FOR SPS_FERTIG
+         VW_USER(#USR_MAIN,403,0,0,0,15,0,1,1,1,1,TRUE)
+         VW_USR_R(#USR_MAIN,403,0,0,0,15,0,1,1,1,1,TRUE)
+         VW_USER(#USR_MAIN,307,2,2,0,0,0,0,1,1,1,TRUE)
+         VW_USR_R(#USR_MAIN,307,2,2,0,0,0,0,1,1,1,TRUE)
+      ;ENDFOLD
+   ;ENDFOLD
+   ; FOLD ;%{H}
+   VW (#VW_AUE_END,TRUE)
+   GOTO PENTER
+   PEXIT:
+END
+DEF SPS_TRIG(NO :IN)
+   INT NO
+   INT VW_STOP
+   BOOL UES
+   BOOL ANA_UES
+   BOOL ANA_TRIG
+   VW_STOP=$VW_PSPS_STOP
+   UES=FALSE
+   ANA_UES=FALSE
+   ANA_TRIG=FALSE
+   IF ((NO>10000) AND (NO<20000)) THEN
+      NO=NO-10000
+      UES=TRUE
+   ENDIF
+   IF ((NO>20000) AND (NO<30000)) THEN
+      NO=NO-20000
+      ANA_TRIG=TRUE
+   ENDIF
+   IF NO>30000 THEN
+      NO=NO-30000
+      ANA_UES=TRUE
+      ANA_TRIG=TRUE
+   ENDIF
+   IF(NOT UES) THEN
+      VALCYCFL30 =$CYCFLAG[254]
+      $CYCFLAG[254]=(TRUE) AND $CYCFLAG[255] OR($TIMER[61]<0)
+      VW(#FB_CHECK,TRUE)
+   ENDIF
+   ; FOLD ;%{H}
+   IF ((VW_STOP B_AND 'B0001') > 0) THEN
+      ;-- Trigger vorzeitig geschaltet (delay < 0) oder MStep
+      IF (((VW_STOP B_AND 'B0110') > 0) AND ($MODE_OP<>#EX)) THEN
+         ;-- MStep oder BCO Bewegung
+         HALT
+      ENDIF
+   ENDIF
+   ; ENDFOLD
+   IF (SEARCH_END) THEN
+      SEARCH_END = FALSE
+      INTERRUPT OFF 39
+   ENDIF
+   SWITCH NO
+      CASE 1
+         ;FOLD SPS_TRIG1 {H}
+            VW_USER(#USR_TRIG,307,1,2,0,0,0,0,1,1,1,TRUE)
+            VW_USR_R(#USR_TRIG,307,1,2,0,0,0,0,1,1,1,TRUE)
+            $OUT[15] = TRUE
+         ;ENDFOLD
+      CASE 2
+         ;FOLD SPS_TRIG2 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=(TRUE) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+            VW(#SET_TIME,TRUE,1,0,0)
+            $OUT[76] = TRUE
+            $OUT[80] = TRUE
+            $OUT[15] = FALSE
+            $LOOP_MSG[]="M1"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($CYCFLAG[1]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            $LOOP_MSG[]="E23 & E80"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($IN[23] AND $IN[80]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            $LOOP_MSG[]="!F950"
+            $LOOP_CONT=TRUE
+            WAIT FOR (NOT $FLAG[950]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            $FLAG[950] = NOT $FLAG[886]
+            $LOOP_MSG[]="F886 & !F950 + F945"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($FLAG[886] AND NOT $FLAG[950] OR $FLAG[945]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $IN[80] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 3
+         ;FOLD SPS_TRIG3 {H}
+            VW(#SET_TIME,TRUE,2,0,$TIMER[1]*0.01)
+            VW(#SET_TIME,TRUE,2,1,0)
+            VW(#SET_TIME,TRUE,1,0,0)
+            $OUT[80] = FALSE
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+            SEL_RES=SELECT(#MAKRO,75,TRUE,,,,,FALSE)
+            SEL_RES=SELECT(#MAKRO,31,$FLAG[931],,,,,FALSE)
+            SEL_RES=SELECT(#MAKRO,41,$FLAG[932],,,,,FALSE)
+            SEL_RES=SELECT(#MAKRO,71,$FLAG[933],,,,,FALSE)
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $IN[80] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 4
+         ;FOLD SPS_TRIG4 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $IN[80] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 5
+         ;FOLD SPS_TRIG5 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[30] AND $IN[80] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+            $FLAG[940] = FALSE
+            $LOOP_MSG[]="F931 & !F932 & !F933 + !F931 & F932 & !F933 + !F931 & !F932 & F933"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($FLAG[931] AND NOT $FLAG[932] AND NOT $FLAG[933] OR NOT $FLAG[931] AND $FLAG[932] AND NOT $FLAG[933] OR NOT $FLAG[931] AND NOT $FLAG[932] AND $FLAG[933]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            SEL_RES=SELECT(#MAKRO,32,$FLAG[931],,,,,FALSE)
+            SEL_RES=SELECT(#MAKRO,42,$FLAG[932],,,,,FALSE)
+            SEL_RES=SELECT(#MAKRO,72,$FLAG[933],,,,,FALSE)
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[30] AND $IN[80] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 6
+         ;FOLD SPS_TRIG6 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+            $LOOP_MSG[]="M2"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($CYCFLAG[2]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            SEL_RES=SELECT(#MAKRO,33,$FLAG[931],,,,,FALSE)
+            SEL_RES=SELECT(#MAKRO,43,$FLAG[932],,,,,FALSE)
+            SEL_RES=SELECT(#MAKRO,73,$FLAG[933],,,,,FALSE)
+            VW_USER(#USR_TRIG,403,1,1,11,1,1,1,1,1,1,TRUE)
+            VW_USR_R(#USR_TRIG,403,1,1,11,1,1,1,1,1,1,TRUE)
+            $LOOP_MSG[]="M2 & E23"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($CYCFLAG[2] AND $IN[23]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            $FLAG[941] = TRUE
+            $LOOP_MSG[]="E76 & M3"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($IN[76] AND $CYCFLAG[3]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            $OUT[76] = FALSE
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[2] AND $CYCFLAG[30] AND $CYCFLAG[3] AND $IN[76] AND $IN[80] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 7
+         ;FOLD SPS_TRIG7 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[2] AND $CYCFLAG[30] AND $CYCFLAG[3] AND $IN[76] AND $IN[80] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 8
+         ;FOLD SPS_TRIG8 {H}
+            $OUT[80] = TRUE
+            $FLAG[950] = TRUE
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[2] AND $CYCFLAG[30] AND $CYCFLAG[3] AND $IN[76] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 9
+         ;FOLD SPS_TRIG9 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[2] AND $CYCFLAG[30] AND $CYCFLAG[3] AND $IN[76] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 10
+         ;FOLD SPS_TRIG10 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[2] AND $CYCFLAG[30] AND $CYCFLAG[3] AND $IN[76] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 11
+         ;FOLD SPS_TRIG11 {H}
+            $FLAG[940] = FALSE
+            $FLAG[941] = FALSE
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[2] AND $CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 12
+         ;FOLD SPS_TRIG12 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+            $FLAG[1] = $CYCFLAG[4] AND NOT $CYCFLAG[5] AND NOT $CYCFLAG[6]
+            $FLAG[2] = NOT $CYCFLAG[4] AND $CYCFLAG[5] AND NOT $CYCFLAG[6]
+            $FLAG[3] = NOT $CYCFLAG[4] AND NOT $CYCFLAG[5] AND $CYCFLAG[6]
+            $LOOP_MSG[]="F1 + F2 + F3"
+            $LOOP_CONT=TRUE
+            WAIT FOR ($FLAG[1] OR $FLAG[2] OR $FLAG[3]) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 13
+         ;FOLD SPS_TRIG13 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+            $OUT[76] = TRUE
+         ;ENDFOLD
+      CASE 14
+         ;FOLD SPS_TRIG14 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 15
+         ;FOLD SPS_TRIG15 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 16
+         ;FOLD SPS_TRIG16 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 17
+         ;FOLD SPS_TRIG17 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=($CYCFLAG[1] AND $CYCFLAG[30] AND $CYCFLAG[7]) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+         ;ENDFOLD
+      CASE 18
+         ;FOLD SPS_TRIG18 {H}
+            VALCYCFL30=$CYCFLAG[254]
+            $CYCFLAG[254]=(TRUE) AND $CYCFLAG[255] OR ($TIMER[61]<0)
+            VW(#FB_CHECK,TRUE)
+            $FLAG[945] = FALSE
+            $OUT[79] = $FLAG[891]
+            $LOOP_MSG[]="(E79 & F891) + (!E79 & !F891)"
+            $LOOP_CONT=TRUE
+            WAIT FOR (($IN[79] AND $FLAG[891]) OR (NOT $IN[79] AND NOT $FLAG[891])) OR (NOT $LOOP_CONT AND ($MODE_OP<>#EX))
+            $LOOP_MSG[]="                                                                                                                                "
+            $OUT[79] = FALSE
+            VW_USER(#USR_TRIG,403,0,0,0,15,0,1,1,1,1,TRUE)
+            VW_USR_R(#USR_TRIG,403,0,0,0,15,0,1,1,1,1,TRUE)
+            VW_USER(#USR_TRIG,307,2,2,0,0,0,0,1,1,1,TRUE)
+            VW_USR_R(#USR_TRIG,307,2,2,0,0,0,0,1,1,1,TRUE)
+         ;ENDFOLD
+      CASE 19
+         ;FOLD SPS_TRIG19 {H}
+         ;ENDFOLD
+      CASE 20
+         ;FOLD SPS_TRIG20 {H}
+         ;ENDFOLD
+      CASE 21
+         ;FOLD SPS_TRIG21 {H}
+         ;ENDFOLD
+      CASE 22
+         ;FOLD SPS_TRIG22 {H}
+         ;ENDFOLD
+      CASE 23
+         ;FOLD SPS_TRIG23 {H}
+         ;ENDFOLD
+      CASE 24
+         ;FOLD SPS_TRIG24 {H}
+         ;ENDFOLD
+      CASE 25
+         ;FOLD SPS_TRIG25 {H}
+         ;ENDFOLD
+      CASE 26
+         ;FOLD SPS_TRIG26 {H}
+         ;ENDFOLD
+      CASE 27
+         ;FOLD SPS_TRIG27 {H}
+         ;ENDFOLD
+      CASE 28
+         ;FOLD SPS_TRIG28 {H}
+         ;ENDFOLD
+      CASE 29
+         ;FOLD SPS_TRIG29 {H}
+         ;ENDFOLD
+      CASE 30
+         ;FOLD SPS_TRIG30 {H}
+         ;ENDFOLD
+      CASE 31
+         ;FOLD SPS_TRIG31 {H}
+         ;ENDFOLD
+      CASE 32
+         ;FOLD SPS_TRIG32 {H}
+         ;ENDFOLD
+      CASE 33
+         ;FOLD SPS_TRIG33 {H}
+         ;ENDFOLD
+      CASE 34
+         ;FOLD SPS_TRIG34 {H}
+         ;ENDFOLD
+      CASE 35
+         ;FOLD SPS_TRIG35 {H}
+         ;ENDFOLD
+      CASE 36
+         ;FOLD SPS_TRIG36 {H}
+         ;ENDFOLD
+      CASE 37
+         ;FOLD SPS_TRIG37 {H}
+         ;ENDFOLD
+      CASE 38
+         ;FOLD SPS_TRIG38 {H}
+         ;ENDFOLD
+      CASE 39
+         ;FOLD SPS_TRIG39 {H}
+         ;ENDFOLD
+      CASE 40
+         ;FOLD SPS_TRIG40 {H}
+         ;ENDFOLD
+      CASE 41
+         ;FOLD SPS_TRIG41 {H}
+         ;ENDFOLD
+      CASE 42
+         ;FOLD SPS_TRIG42 {H}
+         ;ENDFOLD
+      CASE 43
+         ;FOLD SPS_TRIG43 {H}
+         ;ENDFOLD
+      CASE 44
+         ;FOLD SPS_TRIG44 {H}
+         ;ENDFOLD
+      CASE 45
+         ;FOLD SPS_TRIG45 {H}
+         ;ENDFOLD
+      CASE 46
+         ;FOLD SPS_TRIG46 {H}
+         ;ENDFOLD
+      CASE 47
+         ;FOLD SPS_TRIG47 {H}
+         ;ENDFOLD
+      CASE 48
+         ;FOLD SPS_TRIG48 {H}
+         ;ENDFOLD
+      CASE 49
+         ;FOLD SPS_TRIG49 {H}
+         ;ENDFOLD
+      CASE 50
+         ;FOLD SPS_TRIG50 {H}
+         ;ENDFOLD
+      CASE 51
+         ;FOLD SPS_TRIG51 {H}
+         ;ENDFOLD
+      CASE 52
+         ;FOLD SPS_TRIG52 {H}
+         ;ENDFOLD
+      CASE 53
+         ;FOLD SPS_TRIG53 {H}
+         ;ENDFOLD
+      CASE 54
+         ;FOLD SPS_TRIG54 {H}
+         ;ENDFOLD
+      CASE 55
+         ;FOLD SPS_TRIG55 {H}
+         ;ENDFOLD
+      CASE 56
+         ;FOLD SPS_TRIG56 {H}
+         ;ENDFOLD
+      CASE 57
+         ;FOLD SPS_TRIG57 {H}
+         ;ENDFOLD
+      CASE 58
+         ;FOLD SPS_TRIG58 {H}
+         ;ENDFOLD
+      CASE 59
+         ;FOLD SPS_TRIG59 {H}
+         ;ENDFOLD
+      CASE 60
+         ;FOLD SPS_TRIG60 {H}
+         ;ENDFOLD
+      CASE 61
+         ;FOLD SPS_TRIG61 {H}
+         ;ENDFOLD
+      CASE 62
+         ;FOLD SPS_TRIG62 {H}
+         ;ENDFOLD
+      CASE 63
+         ;FOLD SPS_TRIG63 {H}
+         ;ENDFOLD
+      CASE 64
+         ;FOLD SPS_TRIG64 {H}
+         ;ENDFOLD
+      CASE 65
+         ;FOLD SPS_TRIG65 {H}
+         ;ENDFOLD
+      CASE 66
+         ;FOLD SPS_TRIG66 {H}
+         ;ENDFOLD
+      CASE 67
+         ;FOLD SPS_TRIG67 {H}
+         ;ENDFOLD
+      CASE 68
+         ;FOLD SPS_TRIG68 {H}
+         ;ENDFOLD
+      CASE 69
+         ;FOLD SPS_TRIG69 {H}
+         ;ENDFOLD
+      CASE 70
+         ;FOLD SPS_TRIG70 {H}
+         ;ENDFOLD
+      CASE 71
+         ;FOLD SPS_TRIG71 {H}
+         ;ENDFOLD
+      CASE 72
+         ;FOLD SPS_TRIG72 {H}
+         ;ENDFOLD
+      CASE 73
+         ;FOLD SPS_TRIG73 {H}
+         ;ENDFOLD
+      CASE 74
+         ;FOLD SPS_TRIG74 {H}
+         ;ENDFOLD
+      CASE 75
+         ;FOLD SPS_TRIG75 {H}
+         ;ENDFOLD
+      CASE 76
+         ;FOLD SPS_TRIG76 {H}
+         ;ENDFOLD
+      CASE 77
+         ;FOLD SPS_TRIG77 {H}
+         ;ENDFOLD
+      CASE 78
+         ;FOLD SPS_TRIG78 {H}
+         ;ENDFOLD
+      CASE 79
+         ;FOLD SPS_TRIG79 {H}
+         ;ENDFOLD
+      CASE 80
+         ;FOLD SPS_TRIG80 {H}
+         ;ENDFOLD
+      CASE 81
+         ;FOLD SPS_TRIG81 {H}
+         ;ENDFOLD
+      CASE 82
+         ;FOLD SPS_TRIG82 {H}
+         ;ENDFOLD
+      CASE 83
+         ;FOLD SPS_TRIG83 {H}
+         ;ENDFOLD
+      CASE 84
+         ;FOLD SPS_TRIG84 {H}
+         ;ENDFOLD
+      CASE 85
+         ;FOLD SPS_TRIG85 {H}
+         ;ENDFOLD
+      CASE 86
+         ;FOLD SPS_TRIG86 {H}
+         ;ENDFOLD
+      CASE 87
+         ;FOLD SPS_TRIG87 {H}
+         ;ENDFOLD
+      CASE 88
+         ;FOLD SPS_TRIG88 {H}
+         ;ENDFOLD
+      CASE 89
+         ;FOLD SPS_TRIG89 {H}
+         ;ENDFOLD
+      CASE 90
+         ;FOLD SPS_TRIG90 {H}
+         ;ENDFOLD
+      CASE 91
+         ;FOLD SPS_TRIG91 {H}
+         ;ENDFOLD
+      CASE 92
+         ;FOLD SPS_TRIG92 {H}
+         ;ENDFOLD
+      CASE 93
+         ;FOLD SPS_TRIG93 {H}
+         ;ENDFOLD
+      CASE 94
+         ;FOLD SPS_TRIG94 {H}
+         ;ENDFOLD
+      CASE 95
+         ;FOLD SPS_TRIG95 {H}
+         ;ENDFOLD
+      CASE 96
+         ;FOLD SPS_TRIG96 {H}
+         ;ENDFOLD
+      CASE 97
+         ;FOLD SPS_TRIG97 {H}
+         ;ENDFOLD
+      CASE 98
+         ;FOLD SPS_TRIG98 {H}
+         ;ENDFOLD
+      CASE 99
+         ;FOLD SPS_TRIG99 {H}
+         ;ENDFOLD
+      CASE 100
+         ;FOLD SPS_TRIG100 {H}
+         ;ENDFOLD
+      CASE 101
+         ;FOLD SPS_TRIG101 {H}
+         ;ENDFOLD
+      CASE 102
+         ;FOLD SPS_TRIG102 {H}
+         ;ENDFOLD
+      CASE 103
+         ;FOLD SPS_TRIG103 {H}
+         ;ENDFOLD
+      CASE 104
+         ;FOLD SPS_TRIG104 {H}
+         ;ENDFOLD
+      CASE 105
+         ;FOLD SPS_TRIG105 {H}
+         ;ENDFOLD
+      CASE 106
+         ;FOLD SPS_TRIG106 {H}
+         ;ENDFOLD
+      CASE 107
+         ;FOLD SPS_TRIG107 {H}
+         ;ENDFOLD
+      CASE 108
+         ;FOLD SPS_TRIG108 {H}
+         ;ENDFOLD
+      CASE 109
+         ;FOLD SPS_TRIG109 {H}
+         ;ENDFOLD
+      CASE 110
+         ;FOLD SPS_TRIG110 {H}
+         ;ENDFOLD
+      CASE 111
+         ;FOLD SPS_TRIG111 {H}
+         ;ENDFOLD
+      CASE 112
+         ;FOLD SPS_TRIG112 {H}
+         ;ENDFOLD
+      CASE 113
+         ;FOLD SPS_TRIG113 {H}
+         ;ENDFOLD
+      CASE 114
+         ;FOLD SPS_TRIG114 {H}
+         ;ENDFOLD
+      CASE 115
+         ;FOLD SPS_TRIG115 {H}
+         ;ENDFOLD
+      CASE 116
+         ;FOLD SPS_TRIG116 {H}
+         ;ENDFOLD
+      CASE 117
+         ;FOLD SPS_TRIG117 {H}
+         ;ENDFOLD
+      CASE 118
+         ;FOLD SPS_TRIG118 {H}
+         ;ENDFOLD
+      CASE 119
+         ;FOLD SPS_TRIG119 {H}
+         ;ENDFOLD
+   DEFAULT
+   ENDSWITCH
+   ; FOLD ;%{H}
+   IF ($MODE_OP<>#EX) THEN
+      ;-- Trigger erst nach Wiederanstart geschaltet --
+      IF ((((VW_STOP B_AND 'B10010') >0) AND ((VW_STOP B_AND 'B0001')<=0))) THEN
+         ;-- MStep Bewegung --
+         HALT
+      ENDIF
+   ENDIF
+   ; ENDFOLD
+   IF (NOT UES AND NOT ANA_TRIG) THEN
+      SPS_FERTIG=TRUE
+   ENDIF
+   IF (NOT ANA_UES AND ANA_TRIG) THEN
+      SPS_FERTIG_ANA=TRUE
+   ENDIF
+END
+; ENDFOLD

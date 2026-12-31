@@ -1,0 +1,124 @@
+1 0 34-48 ;FOLD ARCON WDAT1 Job={WDAT1.Strike.Channel1*1#%g}
+1 0 49-63 ;FOLD ARCSWI WDAT4 Job={WDAT4.Weld.Channel1*1#%g} 
+1 0 64-78 ;FOLD ARCSWI WDAT6 Job={WDAT6.Weld.Channel1*1#%g} 
+1 0 79-93 ;FOLD ARCOFF WDAT5 LIN PA5 LPA4 Tool[1]:Torch Base
+1 0 96-105 ;FOLD ARCON RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr.
+1 0 106-114 ;FOLD ARCSWI RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr
+1 0 115-123 ;FOLD ARCSWI RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr
+1 0 124-133 ;FOLD ARCOFF RF_1 SLIN P14 CPDAT09 Tool[1]:Torch B
+1 0 136-145 ;FOLD LIN PB10 Vel= 2 m/s LPB10 ARC_ON  Pgno= 355 
+1 0 146-154 ;FOLD CIRC PB40 PB50  LPB50 ARC  Pgno= 355 W8 Tool
+1 0 155-164 ;FOLD LIN PB60 LPB60 ARC_OFF  Pgno= 355 E9 Seam1 T
+1 0 173-183 ;FOLD LIN PC1 CONT Vel= 0.2 m/s CPDAT10 GlueOn  Di
+1 0 184-195 ;FOLD LIN PC259 CONT Vel= 0.2 m/s CPDAT129 Glue  B
+1 0 196-206 ;FOLD LIN PC267 CONT Vel= 0.2 m/s CPDAT135 GlueOff
+1 0 220-231 ;FOLD LIN P21 CONT Vel=0.5 m/s CPDAT8 GlueOn Dista
+1 0 232-243 ;FOLD LIN P22 CONT Vel=0.5 m/s CPDAT9 GlueOff Dist
+1 0 247-254 ;FOLD SLIN P11 CONT Vel=0.1 m/s CPDAT7 GlueOn Dist
+1 0 255-261 ;FOLD SLIN P12 CONT Vel=0.1 m/s CPDAT8 Glue BeadDa
+1 0 262-268 ;FOLD SLIN P21 CONT Vel=0.1 m/s CPDAT17 GlueOff Di
+1 0 277-287 ;FOLD Gl On LIN TypId:2 PointNo:1015 BeadNo:1 Para
+1 0 288-298 ;FOLD Gl Move LIN TypId:2 PointNo:1020 BeadNo:1 Pa
+1 0 299-309 ;FOLD Gl Move CIRC TypId:2 HelpPointNo:1051 PointN
+1 0 310-320 ;FOLD Gl Off LIN TypId:2 PointNo:1215 BeadNo:1 Par
+1 0 329-339 ;FOLD SG.INIT PTP SG1 Vel=100 % PDAT1 ServoGun=[1]
+1 0 340-350 ;FOLD SG.SPOT PTP SG2 Vel=100 % PDAT2 ProgNr=1 Ser
+1 0 351-361 ;FOLD SG.SPOT LIN SG5 Vel=0.5 m/s CPDAT01 ProgNr=5
+1 0 362-372 ;FOLD SG.ForceClose PTP SG3 Vel=100 % PDAT3 ServoG
+1 0 373-385 ;FOLD SG.TipDress LIN SG1 Vel=0.5 m/s CPDAT06 Serv
+1 0 388-407 ;FOLD PTP PS1 PS1 SPOT Gun= 1 RETR CLS PS1 Tool[1]
+1 0 408-427 ;FOLD LIN PS11 PS11 SPOT Gun= 1 RETR CLS PS11 Tool
+1 0 428-440 ;FOLD PTP r2_home r2_home RETR CLS Gun= 1 Tool[1]:
+1 0 455-477 ;FOLD PTP SG020 Vel=100 % PDAT57 ProgNr=200 ServoG
+1 0 478-498 ;FOLD LIN SG023 Vel=0.5 m/s CPDAT100 TipDress Prog
+1 0 550-552 ;FOLD Parameters Parameters ;%{h}
+1 0 557-561 ;FOLD Spline implementation
+1 1 35-37 ;FOLD Parameters ;%{h}
+1 1 50-52 ;FOLD Parameters ;%{h}
+1 1 65-67 ;FOLD Parameters ;%{h}
+1 1 80-82 ;FOLD Parameters ;%{h}
+1 1 97-99 ;FOLD Parameters ;%{h}
+1 1 107-109 ;FOLD Parameters ;%{h}
+1 1 116-118 ;FOLD Parameters ;%{h}
+1 1 125-127 ;FOLD Parameters ;%{h}
+1 1 248-250 ;FOLD Parameters ;%{h}
+1 1 256-258 ;FOLD Parameters ;%{h}
+1 1 263-265 ;FOLD Parameters ;%{h}
+1 1 330-332 ;FOLD Parameters ;%{h}
+1 1 341-343 ;FOLD Parameters ;%{h}
+1 1 352-354 ;FOLD Parameters ;%{h}
+1 1 363-365 ;FOLD Parameters ;%{h}
+1 1 374-376 ;FOLD Parameters ;%{h}
+2 0 5-31 ; FOLD von Hand erstellt
+2 0 34-48 ;FOLD ARCON WDAT1 Job={WDAT1.Strike.Channel1*1#%g}
+2 0 49-63 ;FOLD ARCSWI WDAT4 Job={WDAT4.Weld.Channel1*1#%g} 
+2 0 64-78 ;FOLD ARCSWI WDAT6 Job={WDAT6.Weld.Channel1*1#%g} 
+2 0 79-93 ;FOLD ARCOFF WDAT5 LIN PA5 LPA4 Tool[1]:Torch Base
+2 0 96-105 ;FOLD ARCON RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr.
+2 0 106-114 ;FOLD ARCSWI RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr
+2 0 115-123 ;FOLD ARCSWI RF_1 Job={RF_1.Weld.Channel1*1#%g} Nr
+2 0 124-133 ;FOLD ARCOFF RF_1 SLIN P14 CPDAT09 Tool[1]:Torch B
+2 0 136-145 ;FOLD LIN PB10 Vel= 2 m/s LPB10 ARC_ON  Pgno= 355 
+2 0 146-154 ;FOLD CIRC PB40 PB50  LPB50 ARC  Pgno= 355 W8 Tool
+2 0 155-164 ;FOLD LIN PB60 LPB60 ARC_OFF  Pgno= 355 E9 Seam1 T
+2 0 167-172 ;FOLD Initialize And Start System 1 With BeadData 
+2 0 173-183 ;FOLD LIN PC1 CONT Vel= 0.2 m/s CPDAT10 GlueOn  Di
+2 0 184-195 ;FOLD LIN PC259 CONT Vel= 0.2 m/s CPDAT129 Glue  B
+2 0 196-206 ;FOLD LIN PC267 CONT Vel= 0.2 m/s CPDAT135 GlueOff
+2 0 209-244 ;FOLD Gluing with technology commands inside a use
+2 0 247-254 ;FOLD SLIN P11 CONT Vel=0.1 m/s CPDAT7 GlueOn Dist
+2 0 255-261 ;FOLD SLIN P12 CONT Vel=0.1 m/s CPDAT8 Glue BeadDa
+2 0 262-268 ;FOLD SLIN P21 CONT Vel=0.1 m/s CPDAT17 GlueOff Di
+2 0 271-276 ;FOLD Gl Select TypId:2 SysNo:1 ProgNo:1 ParaNo:1 
+2 0 277-287 ;FOLD Gl On LIN TypId:2 PointNo:1015 BeadNo:1 Para
+2 0 288-298 ;FOLD Gl Move LIN TypId:2 PointNo:1020 BeadNo:1 Pa
+2 0 299-309 ;FOLD Gl Move CIRC TypId:2 HelpPointNo:1051 PointN
+2 0 310-320 ;FOLD Gl Off LIN TypId:2 PointNo:1215 BeadNo:1 Par
+2 0 321-326 ;FOLD Gl End SysNo:1 Fill:Fill
+2 0 329-339 ;FOLD SG.INIT PTP SG1 Vel=100 % PDAT1 ServoGun=[1]
+2 0 340-350 ;FOLD SG.SPOT PTP SG2 Vel=100 % PDAT2 ProgNr=1 Ser
+2 0 351-361 ;FOLD SG.SPOT LIN SG5 Vel=0.5 m/s CPDAT01 ProgNr=5
+2 0 362-372 ;FOLD SG.ForceClose PTP SG3 Vel=100 % PDAT3 ServoG
+2 0 373-385 ;FOLD SG.TipDress LIN SG1 Vel=0.5 m/s CPDAT06 Serv
+2 0 388-407 ;FOLD PTP PS1 PS1 SPOT Gun= 1 RETR CLS PS1 Tool[1]
+2 0 408-427 ;FOLD LIN PS11 PS11 SPOT Gun= 1 RETR CLS PS11 Tool
+2 0 428-440 ;FOLD PTP r2_home r2_home RETR CLS Gun= 1 Tool[1]:
+2 0 443-454 ;FOLD INIT ServoGun=1 New;%{PE}%R 4.1.28,%MKUKATPS
+2 0 455-477 ;FOLD PTP SG020 Vel=100 % PDAT57 ProgNr=200 ServoG
+2 0 478-498 ;FOLD LIN SG023 Vel=0.5 m/s CPDAT100 TipDress Prog
+2 0 501-506 ;FOLD SPOT.Init GunPos=180 mm;%{PE}%MKUKATPUSER
+2 0 507-518 ;FOLD SPOT.MoveGun_PTP P070, GunPos=70 mm, Vel=100
+2 0 519-532 ;FOLD SPOT.Weld_PTP 1000017, Typ_Id=1, Spot_Nr=17,
+2 0 533-546 ;FOLD SPOT.Weld_LIN 1000013, Typ_Id=1, Spot_Nr=13,
+2 0 549-554 ;FOLD Gripper SET [1]Gripper1 State=[1]OPEN Wait 0
+2 0 557-561 ;FOLD Spline implementation
+2 1 10-28 ;fold schachtelfold 1
+2 1 35-37 ;FOLD Parameters ;%{h}
+2 1 50-52 ;FOLD Parameters ;%{h}
+2 1 65-67 ;FOLD Parameters ;%{h}
+2 1 80-82 ;FOLD Parameters ;%{h}
+2 1 97-99 ;FOLD Parameters ;%{h}
+2 1 107-109 ;FOLD Parameters ;%{h}
+2 1 116-118 ;FOLD Parameters ;%{h}
+2 1 125-127 ;FOLD Parameters ;%{h}
+2 1 210-214 ;FOLD Initialize And Start System 1 Fill Doser=No 
+2 1 215-219 ;FOLD Set Program No=1 Param No=1 BeadData=1;%{PE}
+2 1 220-231 ;FOLD LIN P21 CONT Vel=0.5 m/s CPDAT8 GlueOn Dista
+2 1 232-243 ;FOLD LIN P22 CONT Vel=0.5 m/s CPDAT9 GlueOff Dist
+2 1 248-250 ;FOLD Parameters ;%{h}
+2 1 256-258 ;FOLD Parameters ;%{h}
+2 1 263-265 ;FOLD Parameters ;%{h}
+2 1 272-274 ;FOLD ;%{h}
+2 1 278-280 ;FOLD ;%{h}
+2 1 289-291 ;FOLD ;%{h}
+2 1 300-302 ;FOLD ;%{h}
+2 1 311-313 ;FOLD ;%{h}
+2 1 322-324 ;FOLD ;%{h}
+2 1 330-332 ;FOLD Parameters ;%{h}
+2 1 341-343 ;FOLD Parameters ;%{h}
+2 1 352-354 ;FOLD Parameters ;%{h}
+2 1 363-365 ;FOLD Parameters ;%{h}
+2 1 374-376 ;FOLD Parameters ;%{h}
+2 1 550-552 ;FOLD Parameters Parameters ;%{h}
+2 2 15-26 ;fold schachtelfold 2
+2 3 20-24 ;fold schachtelfold 3
