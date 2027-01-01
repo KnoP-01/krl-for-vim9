@@ -1,5 +1,5 @@
 def krlErrorTest()
-  ; search for 
+  ; :set hls and search for 
   ; /^\s*;\s*\zs\\\s*\%[ERROR]\(\s*\/\)\?
 
 
@@ -89,7 +89,7 @@ def krlErrorTest()
   Repeat
   until a<>5 and b==true or (c==d)
   until a<>5 and b==true or (c=d)
-  ;                           \/
+  ;                           \
   until a<>5 and b==true or (c:=d)
   ;                           \/
 
@@ -139,8 +139,9 @@ def krlErrorTest()
   Return (a==5) (b==6)
   ;           \E/
 
-  wait for a and 
-  wait for a and 
+  wait for (a==5) and (b==6)
+  wait for (a==5) (b==6)
+  ;             \E/
 
   if a<>5 and b==true or (a==5) or (b==6) then
   if a<>5 and b==true or (a==5) (b==6) then
@@ -176,11 +177,15 @@ def krlErrorTest()
   ; a = b and c or (int1=int2)
   ; make sure the next line is not a false positive
   trigger when distance = 1 delay = 0 do a=5
+  trigger when distance = 1 delay = 0 do a==5
+  ;                                       \/ TODO: catch this
+  trigger when distance = 1 delay = 0 do a:=5
+  ;                                       \/ TODO: catch this
   a = b==c
   a = b=c
   ;    \
-  a = b=c
-  ;    \
+  a = b:=c
+  ;     \
 
   a = b and c or (int1==int2)
   a = b and c or (int1=int2)
@@ -217,9 +222,23 @@ def krlErrorTest()
 
   ; krlError10
   ; global decl muss decl global heissen
+  int i
+  decl int i
+  const int i
+  global int i
   decl global int i
+  global const int i
+  decl global const int i
   global decl int i
  ;\  ERROR  /
+  global decl const int i
+ ;\  ERROR  /
+  decl const global int i
+  ;    \   ERROR  /  TODO: catch this
+  global const decl int i
+ ;\   ERROR  /  TODO: catch this
+  const global int i
+ ;\   ERROR  /  TODO: catch this
 
 
   ; krlError11
@@ -247,21 +266,21 @@ def krlErrorTest()
   for i = 1 to 5 step 2
   for i = a to b step c
   for i from 1 to 5 step 2
-  ;     \ER/
+  ;     \ER/ NOHL
   for i from a to b step c
-  ;     \ER/
+  ;     \ER/ NOHL
   for i = 1 to 5 step = 2
-  ;              \ER/
+  ;              \ER/ NOHL
   for i = a to b step = c
-  ;              \ER/
+  ;              \ER/ NOHL
   for i = 1 to 5 step == 2
-  ;              \ER/
+  ;              \ER/ NOHL
   for i = a to b step == c
-  ;              \ER/
+  ;              \ER/ NOHL
   for i = 1 to 5 step := 2
-  ;              \ER/
+  ;              \ER/ NOHL
   for i = a to b step := c
-  ;              \ER/
+  ;              \ER/ NOHL
   endfor
   endfor
   endfor
@@ -291,7 +310,7 @@ def krlErrorTest()
 
 
   ; KRLERROR1
-  ; SHOULD BE INTERRUPT (ON|OFF) \W+
+  ; SHOULD BE INTERRUPT (ON|OFF) <PRIO>
   INTERRUPT ON 5
   INTERRUPT 5 ON
  ;\    ERROR   /
@@ -411,8 +430,9 @@ def krlErrorTest()
   RETURN (A==5) (B==6)
   ;           \E/
 
-  WAIT FOR A AND 
-  WAIT FOR A AND 
+  WAIT FOR (a==5) and (b==6)
+  WAIT FOR (a==5) (b==6)
+  ;             \E/
 
   IF A<>5 AND B==TRUE OR (A==5) OR (B==6) THEN
   IF A<>5 AND B==TRUE OR (A==5) (B==6) THEN
@@ -448,6 +468,10 @@ def krlErrorTest()
   ; A = B AND C OR (INT1=INT2)
   ; MAKE SURE THE NEXT LINE IS NOT A FALSE POSITIVE
   TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO A=5
+  TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO A==5
+  ;                                       \/ TODO: catch this
+  TRIGGER WHEN DISTANCE = 1 DELAY = 0 DO A:=5
+  ;                                       \/ TODO: catch this
   A = B==C
   A = B=C
   ;    \
@@ -489,9 +513,23 @@ def krlErrorTest()
 
   ; KRLERROR10
   ; GLOBAL DECL MUSS DECL GLOBAL HEISSEN
+  INT i
+  DECL INT i
+  const INT I
+  GLOBAL INT I
   DECL GLOBAL INT I
+  GLOBAL CONST INT I
+  DECL GLOBAL CONST INT I
   GLOBAL DECL INT I
  ;\  ERROR  /
+  GLOBAL DECL CONST INT I
+ ;\  ERROR  /
+  DECL CONST GLOBAL INT I
+  ;    \   ERROR  /  TODO: catch this
+  GLOBAL CONST DECL INT I
+ ;\   ERROR  /  TODO: catch this
+  CONST GLOBAL INT I
+ ;\   ERROR  /  TODO: catch this
 
 
   ; KRLERROR11
@@ -519,21 +557,21 @@ def krlErrorTest()
   FOR I = 1 TO 5 STEP 2
   FOR I = A TO B STEP C
   FOR I FROM 1 TO 5 STEP 2
-  ;     \ER/
+  ;     \ER/ NOHL
   FOR I FROM A TO B STEP C
-  ;     \ER/
+  ;     \ER/ NOHL
   FOR I = 1 TO 5 STEP = 2
-  ;              \ER/
+  ;              \ER/ NOHL
   FOR I = A TO B STEP = C
-  ;              \ER/
+  ;              \ER/ NOHL
   FOR I = 1 TO 5 STEP == 2
-  ;              \ER/
+  ;              \ER/ NOHL
   FOR I = A TO B STEP == C
-  ;              \ER/
+  ;              \ER/ NOHL
   FOR I = 1 TO 5 STEP := 2
-  ;              \ER/
+  ;              \ER/ NOHL
   FOR I = A TO B STEP := C
-  ;              \ER/
+  ;              \ER/ NOHL
   ENDFOR
   ENDFOR
   ENDFOR
