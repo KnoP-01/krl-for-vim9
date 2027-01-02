@@ -2,7 +2,7 @@
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 3.2.0
-" Last Change: 15. Apr 2022
+" Last Change: 02. Jan 2027
 " Credits: Based on indent/vim.vim
 
 " Only load this indent file when no other was loaded.
@@ -16,7 +16,7 @@ setlocal nocindent
 setlocal nosmartindent
 setlocal autoindent
 setlocal indentexpr=GetKrlIndent()
-setlocal indentkeys=!^F,o,O,=~end,0=~else,0=~case,0=~default,0=~until,0=~continue,=~part
+setlocal indentkeys=!^F,o,O,=~end,0=~else,0=~case,0=~default,0=~until,0=~continue,=~part,<:>
 let b:undo_indent = "setlocal lisp< cindent< smartindent< autoindent< indentexpr< indentkeys<"
 
 if get(g:,'krlSpaceIndent',1)
