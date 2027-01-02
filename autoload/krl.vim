@@ -1,8 +1,8 @@
 " Vim autoload file
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
-" Version: 3.1.0
-" Last Change: 30. Dec 2026
+" Version: 3.2.0
+" Last Change: 01. Jan 2027
 
 " Init {{{
 if exists("g:loaded_krl")

@@ -1,8 +1,8 @@
 " Vim file type detection file
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
-" Version: 3.1.0
-" Last Change: 19. Dec 2026
+" Version: 3.2.0
+" Last Change: 02. Jan 2027
 " Credits:
 "
 

@@ -1,7 +1,7 @@
 " Vim file type plugin
 " Language: Kuka Robot Language
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
-" Version: 3.1.1
+" Version: 3.2.0
 " Last Change: 15. Jan 2026
 "
 
